@@ -2138,10 +2138,12 @@ function renderProgress() {
   }
 
   const days = h("div", { class: "day-list" });
+  let refreshMore = () => {};   // "더 보기" 버튼 글자 다시 세기 (달력으로 숨은 날을 열었을 때)
   const openDay = (date) => {
     const el = days.querySelector(`[data-date="${date}"]`);
     if (!el) return;
     el.hidden = false;
+    refreshMore();
     el.open = true;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -2158,15 +2160,23 @@ function renderProgress() {
     )
   );
 
-  // 날짜별 기록: 최근 날짜가 위로. 첫 날짜만 펼쳐 둔다. 처음엔 30일만, 나머지는 "더 보기"로.
-  const SHOW = 30;
+  // 날짜별 기록: 최근 날짜가 위로. 첫 날짜만 펼쳐 둔다. 처음엔 7일만, "더 보기"를 누를 때마다 7일씩 더.
+  // (2026-12-01 사용자 의견: 30일을 한꺼번에 늘어놓으면 너무 길다. 지난 날짜는 위 달력으로 바로 찾아간다)
+  const SHOW = 7;
   const allDates = [...s.dates].reverse();
   if (allDates.length > SHOW) {
-    const more = h("button", { class: "btn small", type: "button", onclick: () => {
-      days.querySelectorAll(".day[hidden]").forEach((el) => { el.hidden = false; });
-      more.remove();
-    } }, t("prog.days.more", { n: allDates.length - SHOW }));
-    queueMicrotask(() => days.after(more));
+    const more = h("button", { class: "btn small", type: "button" });
+    const label = () => {
+      const left = days.querySelectorAll(".day[hidden]").length;
+      if (left === 0) { more.remove(); return; }
+      more.textContent = t("prog.days.more", { n: Math.min(SHOW, left) });
+    };
+    more.addEventListener("click", () => {
+      [...days.querySelectorAll(".day[hidden]")].slice(0, SHOW).forEach((el) => { el.hidden = false; });
+      label();
+    });
+    refreshMore = label;
+    queueMicrotask(() => { days.after(more); label(); });
   }
   allDates.forEach((date, k) => {
     const d = s.log[date];
