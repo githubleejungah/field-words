@@ -108,6 +108,7 @@ node --test tests/review.test.js
 | 6 | 설계 결정 기록(ADR) | [docs/adr/](docs/adr/) | 결정 · 이유 · 대안 · 결과. 고치지 않고 새 ADR로 대체 |
 | 7 | 요구 | [docs/requirements.md](docs/requirements.md) | 새 기능(AI 답 검수)의 원문 · 인터뷰 · 가정 · EARS 수용 기준 · **이어서 하기**(현재 단계와 다음 할 일) |
 | 7-2 | 요구 (게임 합치기) | [docs/requirements-game.md](docs/requirements-game.md) | 게임을 같은 주소에서 보기(B안)의 원문 · 인터뷰 · 가정 · EARS 수용 기준 AC-101~110 |
+| 참고 | 수익화 방안 (제안) | [docs/수익화_방안.md](docs/수익화_방안.md) | 구글 플레이 출시 절차 · 비용, 수익 길 5가지와 추천 순서, 가정 표 |
 
 **그 밖의 문서**
 
