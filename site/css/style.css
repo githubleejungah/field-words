@@ -886,7 +886,7 @@ body.no-footer .footer { display: none; }
 .game-row { background: var(--pair-b); border: 2px solid var(--pair-b-border); padding: 14px 12px; }
 .game-row:hover { border-color: var(--pair-b-ink); }
 .game-row .progress-row-icon { background: var(--surface); color: var(--pair-b-ink); }
-.game-row .progress-row-text b { font-size: 16px; }
+.game-row .progress-row-text b { font-size: 16px; word-break: keep-all; }   /* 낱말 중간에서 줄이 바뀌지 않게 (Q9 캡처) */
 .game-row .progress-row-text small { color: var(--text); opacity: .8; }
 .game-go { margin-left: auto; flex: none; padding: 6px 12px; border-radius: 999px; background: var(--pair-b-ink); color: var(--surface); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .btn.game-done { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; background: var(--pair-b); border-color: var(--pair-b-border); color: var(--text); }

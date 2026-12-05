@@ -249,12 +249,7 @@ function todayPanel() {
     h("span", { class: "progress-row-icon" }, icon("chart")),
     h("span", { class: "progress-row-text" }, h("b", {}, t("prog.link")), h("small", {}, t("prog.link.sub", { n: c.longTerm }))),
     icon("chevron"));
-  // 게임 입구 (AC-106 · 111): 내 기록과 다른 세이지색 강조 카드(탑 아이콘 · 이름 · 한 줄 설명 · 시작 표시).
-  // 게임은 같은 주소 아래 game/ (ADR-0006). 게임 기록(cm:v1:*)은 읽지 않는다 (AC-113).
-  const gameLink = h("a", { class: "progress-row game-row", href: "game/" },
-    h("span", { class: "progress-row-icon" }, icon("tower")),
-    h("span", { class: "progress-row-text" }, h("b", {}, t("game.link")), h("small", {}, t("game.link.sub"))),
-    h("span", { class: "game-go" }, t("game.go")));
+  const gameLink = gameCard();
   // 상태별 개수: 눈에 덜 띄는 정보 줄 (색만이 아니라 모양 표시도 함께)
   const statusRow = c.unseen === state.terms.length ? "" : h("div", { class: "status-row" },
     ["known", "shaky", "confused", "misconception", "unknown"].map((k) =>
@@ -2117,6 +2112,16 @@ function sv(tag, attrs = {}, ...children) {
 }
 const shortDate = (d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 
+// 게임 입구 (AC-106 · 111 · 114): 세이지색 강조 카드(탑 아이콘 · 이름 · 한 줄 설명 · 시작 표시).
+// 첫 화면 오늘 카드와 "내 기록" 숫자 칸 아래에 같은 모양으로 쓴다. 게임은 같은 주소 아래 game/ (ADR-0006).
+// 게임 기록(cm:v1:*)은 읽지 않는다 (AC-113).
+function gameCard() {
+  return h("a", { class: "progress-row game-row", href: "game/" },
+    h("span", { class: "progress-row-icon" }, icon("tower")),
+    h("span", { class: "progress-row-text" }, h("b", {}, t("game.link")), h("small", {}, t("game.link.sub"))),
+    h("span", { class: "game-go" }, t("game.go")));
+}
+
 function renderProgress() {
   calOffset = 0;
   renderTopbar("card");
@@ -2137,7 +2142,7 @@ function renderProgress() {
 
   if (!s.studyDays) {
     app.replaceChildren(h("article", { class: "card" }, h("h1", { class: "title-icon" }, ...withIcon("chart", t("prog.title"))), tiles,
-      h("p", { class: "muted" }, t("prog.empty")), backupSection()));
+      gameCard(), h("p", { class: "muted" }, t("prog.empty")), backupSection()));
     return;
   }
 
@@ -2156,6 +2161,7 @@ function renderProgress() {
     h("article", { class: "card progress" },
       h("h1", { class: "title-icon" }, ...withIcon("chart", t("prog.title"))),
       tiles,
+      gameCard(),   // 숫자 칸 바로 아래 게임 입구 (AC-114)
       section(null, t("prog.heat.title"), heatmap(s, openDay)),
       section(null, t("prog.growth.title"), growthHelp(s), growthChart(s)),
       section(null, t("prog.stage.title"), stageBars(s)),
