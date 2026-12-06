@@ -22,10 +22,10 @@
         { "context": "review", "sentence": "폴링 간격이 1초라 외부 API 호출 한도를 넘을 수 있어요. 간격을 늘리거나 웹훅을 검토해 주세요." }
       ],
       "tags": ["시스템", "연동"],
-      "related": ["webhook"],
+      "related": ["webhook", "api", "sync-async"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "webhook",
@@ -47,10 +47,10 @@
         { "context": "review", "sentence": "웹훅이 같은 알림을 두 번 보낼 수 있어요. 이미 처리한 결제인지 확인하는 코드가 필요합니다." }
       ],
       "tags": ["시스템", "연동"],
-      "related": ["polling"],
+      "related": ["polling", "api", "idempotency"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "oauth",
@@ -97,9 +97,10 @@
         { "context": "review", "sentence": "버튼 색이 #a7c4b5로 직접 적혀 있어요. --pair-b 디자인 토큰을 써 주세요." }
       ],
       "tags": ["화면", "디자인"],
+      "related": ["design-system", "css", "ui-ux"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (혼동 쌍 색 정하기)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "requirements",
@@ -242,10 +243,10 @@
         { "context": "review", "sentence": "이 부분은 PoC 때 코드라 예외 처리가 없어요. 운영 배포 전에 다시 작성해 주세요." }
       ],
       "tags": ["기획", "FDE"],
-      "related": ["mvp"],
+      "related": ["mvp", "pilot", "hypothesis-validation"],
       "sources": [{ "type": "claude", "label": "Claude 제안 (FDE 업무 흐름)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "moscow",
@@ -340,7 +341,7 @@
         { "context": "interview", "sentence": "기준선을 먼저 재 두었기 때문에, 처리 시간이 40% 줄었다는 것을 숫자로 보여 드릴 수 있었습니다." }
       ],
       "tags": ["기획", "지표"],
-      "related": ["hypothesis-validation"],
+      "related": ["hypothesis-validation", "kpi", "ab-test"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
       "updated_at": "2026-12-06"
@@ -491,11 +492,11 @@
         { "context": "review", "sentence": "이 구조 변경은 기존 ADR과 다른 결정이라, 새 ADR을 하나 추가해 주세요." }
       ],
       "tags": ["설계", "문서"],
-      "related": ["architecture"],
+      "related": ["architecture", "requirements", "sdd"],
       "prerequisites": ["architecture"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-09 (ADR-0001 작성)", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "separation-of-concerns",
@@ -567,7 +568,7 @@
         { "context": "review", "sentence": "정적 사이트 파일에 API 키가 들어 있어요. 누구나 볼 수 있으니 바로 빼고 키를 교체해 주세요." }
       ],
       "tags": ["웹", "설계"],
-      "related": ["architecture"],
+      "related": ["architecture", "spa", "cdn"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-09 (ADR-0001)", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
       "updated_at": "2026-12-06"
@@ -590,10 +591,10 @@
         { "context": "review", "sentence": "가격이 두 파일에 따로 적혀 있어요. 한 곳에만 두고 다른 곳은 불러오게 바꿔 주세요." }
       ],
       "tags": ["데이터", "설계"],
-      "related": ["data-modeling"],
+      "related": ["data-modeling", "reference-data", "normalization"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (혼동 쌍 저장 방식)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "git",
@@ -785,10 +786,10 @@
         { "context": "review", "sentence": "날짜 계산 하나 때문에 큰 라이브러리를 추가했네요. 브라우저 기본 기능으로 바꿀 수 있는지 봐 주세요." }
       ],
       "tags": ["개발"],
-      "related": ["framework"],
+      "related": ["framework", "open-source-license", "sdk"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (그림·아이콘 라이선스)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "framework",
@@ -1046,7 +1047,7 @@
       "analogy": "식당 주인이 자기 가게 음식을 매일 직접 먹어 보는 것.",
       "pitfall": "만든 사람은 사용법을 너무 잘 알아서, 처음 쓰는 사람이 헷갈리는 곳을 놓칩니다. 도그푸딩과 함께 실제 사용자 의견도 받아야 합니다.",
       "interview_q": "도그푸딩으로 찾은 문제가 있나요?",
-      "interview_a": "학습 앱을 직접 쓰면서 '5장 더 하기'를 눌러도 카드가 나오지 않는 문제와, 읽어 주는 위치 표시가 글자에 붙어 보이는 문제를 찾았습니다. 만든 사람이 매일 쓰면 기능 목록에는 없던 불편이 보입니다. 그래도 처음 쓰는 사람의 시선은 다르므로 수강생 의견도 함께 받습니다.",
+      "interview_a": "학습 앱을 직접 쓰면서 '5장 더 하기'를 눌러도 카드가 나오지 않는 문제와, 읽어 주는 위치 표시가 글자에 붙어 보이는 문제를 찾았습니다. 만든 사람이 매일 쓰면 기능 목록에는 없던 불편이 보입니다. 그래도 처음 쓰는 사람의 시선은 다르므로 실제 사용자 의견도 함께 받습니다.",
       "examples": [
         { "context": "meeting", "sentence": "출시 전 일주일은 팀 전체가 도그푸딩하면서 불편한 점을 모으겠습니다." },
         { "context": "interview", "sentence": "제가 만든 학습 앱을 매일 직접 쓰며 도그푸딩해서, 화면 흐름의 문제를 출시 전에 고쳤습니다." }
@@ -1055,7 +1056,7 @@
       "related": ["user-interview", "qa"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "qa",
@@ -1128,10 +1129,10 @@
         { "context": "review", "sentence": "파이프라인 중간에 실패해도 다음 단계가 실행되고 있어요. 실패하면 멈추게 해 주세요." }
       ],
       "tags": ["배포", "자동화"],
-      "related": ["ci-cd"],
+      "related": ["ci-cd", "github-actions", "etl"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-09 (관리자 파이프라인)", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "deployment",
@@ -1250,10 +1251,10 @@
         { "context": "review", "sentence": "가격 정보를 하루 동안 캐시하면 바뀐 가격이 늦게 보여요. 캐시 시간을 줄여 주세요." }
       ],
       "tags": ["배포", "성능"],
-      "related": ["deployment"],
+      "related": ["deployment", "cache-busting", "cdn", "redis"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (캐시 때문에 옛 화면이 보인 문제)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "pwa",
@@ -1731,10 +1732,10 @@
         { "context": "review", "sentence": "이 양식이 주소까지 받고 있는데 쓰는 곳이 없어요. 빼 주세요." }
       ],
       "tags": ["보안", "개인정보"],
-      "related": ["de-identification"],
+      "related": ["de-identification", "pii", "data-retention"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "de-identification",
@@ -1755,10 +1756,10 @@
         { "context": "review", "sentence": "비식별화 규칙에 휴대폰 번호 형식이 하나 빠져 있어요. 하이픈 대신 띄어 쓴 번호도 잡아 주세요." }
       ],
       "tags": ["보안", "개인정보", "AI"],
-      "related": ["data-minimization"],
+      "related": ["data-minimization", "pii", "data-masking"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "multi-tenancy",
@@ -1806,10 +1807,10 @@
         { "context": "review", "sentence": "안내 문구가 코드에 그대로 적혀 있어요. i18n 문구 파일로 옮겨 주세요." }
       ],
       "tags": ["확장", "화면"],
-      "related": ["l10n"],
+      "related": ["l10n", "ui-ux", "frontend"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (외국인 사용자 대비)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "l10n",
@@ -1831,11 +1832,11 @@
         { "context": "review", "sentence": "영어판에서 버튼 글자가 길어져 줄이 넘쳐요. 현지화할 때 글자 길이도 확인해 주세요." }
       ],
       "tags": ["확장", "화면"],
-      "related": ["i18n"],
+      "related": ["i18n", "ui-ux", "frontend"],
       "prerequisites": ["i18n"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (외국인 사용자 대비)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "ab-test",
@@ -1905,10 +1906,10 @@
         { "context": "review", "sentence": "이 임시 처리는 기술 부채로 남겨요. 이슈를 하나 만들어 갚을 시점을 적어 주세요." }
       ],
       "tags": ["확장", "품질"],
-      "related": ["refactoring"],
+      "related": ["refactoring", "legacy-system", "code-review"],
       "sources": [{ "type": "claude", "label": "Claude 제안 (프로젝트 지도 ⑧단계)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "feature-flag",
@@ -1953,10 +1954,10 @@
         { "context": "review", "sentence": "온보딩 화면이 다섯 장이에요. 건너뛰기 버튼을 첫 장부터 보이게 해 주세요." }
       ],
       "tags": ["확장", "제품"],
-      "related": ["churn"],
+      "related": ["churn", "retention", "ui-ux"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (하루 목표와 온보딩 설계)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-06"
     },
     {
       "id": "churn",
@@ -8279,7 +8280,7 @@
       "id": "ip-allowlist",
       "term_en": "IP Allowlist",
       "term_ko": "접속 허용 IP 목록",
-      "aliases": ["IP 화이트리스트", "IP whitelist", "허용 IP", "IP 제한", "allowlist"],
+      "aliases": ["IP 화이트리스트", "IP whitelist", "허용 IP", "IP 제한", "allowlist", "IP 허용 목록"],
       "pronunciation": { "ko": "아이피 얼라우리스트", "read_as": "mixed", "ipa": "ˌaɪˈpi əˈlaʊlɪst" },
       "stage": "secure",
       "also_stages": ["deploy"],
@@ -8953,7 +8954,7 @@
       "interview_q": "AI와 하던 긴 작업을 다른 날 이어 가려면 어떻게 하나요?",
       "interview_a": "세션을 내보내 두거나 이어 가기 기능을 씁니다. 다만 대화 전체를 옮기면 맥락이 길어지니, 결정 · 남은 일 · 파일 위치를 문서로 요약해 저장소에 남기는 것이 더 오래 갑니다. 새 세션은 그 문서부터 읽게 하겠습니다.",
       "examples": [
-        { "context": "meeting", "sentence": "VM에서 하던 세션을 내보내서 노트북의 Claude Desktop으로 옮겨 이어 가겠습니다." },
+        { "context": "meeting", "sentence": "세션 내보내기로 VM에서 하던 작업을 노트북의 Claude Desktop으로 옮겨 이어 가겠습니다." },
         { "context": "review", "sentence": "내보낸 대화 파일에 고객사 서버 주소가 있어요. 저장소에 올리지 마세요." },
         { "context": "field", "sentence": "긴 AI 작업을 다른 PC에서 이어 하려면 세션을 파일로 내보내 두었다가 새 PC에서 가져옵니다." }
       ],
@@ -9331,7 +9332,7 @@
       "level": 3,
       "definition": "여러 AI 모델을 골라 배포하고, 프롬프트 · 에이전트를 만들고, 평가 · 안전 검사까지 한곳에서 하는 마이크로소프트의 AI 개발 플랫폼입니다. 예전 이름은 Azure AI Studio, Azure AI Foundry입니다.",
       "analogy": "AI용 공방. 재료(모델) 진열장, 작업대(프롬프트 · 에이전트), 품질 검사대(평가)가 한 건물에 있습니다.",
-      "pitfall": "이름이 자주 바뀌어서 옛 문서와 화면이 다릅니다. 강의 · 블로그에서 'AI Studio'라고 하면 같은 계열 서비스라는 것을 알아 두세요.",
+      "pitfall": "이름이 자주 바뀌어서 옛 문서와 화면이 다릅니다. 블로그 · 영상에서 'AI Studio'라고 하면 같은 계열 서비스라는 것을 알아 두세요.",
       "interview_q": "Azure에서 AI 앱을 만들 때 Foundry는 어떤 역할인가요?",
       "interview_a": "Microsoft Foundry는 모델 배포 · 프롬프트와 에이전트 개발 · 평가를 한곳에서 하는 AI 개발 플랫폼입니다. 모델을 비교해 골라 배포하고, 평가셋으로 품질을 재고, 콘텐츠 안전 필터를 붙입니다. 실제 서비스 코드는 앱 쪽에 두고 Foundry의 모델 엔드포인트를 부르게 하겠습니다.",
       "examples": [
@@ -10208,7 +10209,7 @@
       "interview_q": "AI 코딩 도구로 두 가지 구현안을 동시에 시도하려면?",
       "interview_a": "세션을 포크하고, 파일은 git worktree로 나눕니다. 세션 포크는 대화 기록만 복사하니 맥락은 같지만, 그대로면 같은 파일을 둘이 고치게 됩니다. 그래서 세션마다 다른 워크트리 · 브랜치에서 작업하게 하고, 결과를 비교해 하나를 합치겠습니다.",
       "examples": [
-        { "context": "meeting", "sentence": "세션을 포크해서 A안과 B안을 각각 다른 워크트리에서 만들어 보겠습니다." },
+        { "context": "meeting", "sentence": "세션 포크로 대화를 두 갈래로 나누고, A안과 B안을 각각 다른 워크트리에서 만들어 보겠습니다." },
         { "context": "review", "sentence": "두 세션이 같은 app.js를 동시에 고쳐서 한쪽 수정이 사라졌어요." },
         { "context": "field", "sentence": "AI 코딩 도구에서 세션을 포크해도 대화만 복사되고 파일은 그대로라, 두 갈래가 같은 파일을 고치지 않게 조심합니다." }
       ],
@@ -11421,7 +11422,7 @@
       "interview_a": "라이선스 종류와 의무를 확인합니다. MIT · Apache 같은 허용형은 저작권 표시만 지키면 되지만, GPL 같은 카피레프트형은 함께 배포하는 코드 공개 의무가 생길 수 있습니다. 고객사 정책과 맞추고, SBOM과 라이선스 검사 도구로 빌드마다 자동 확인하겠습니다.",
       "examples": [
         { "context": "meeting", "sentence": "납품 코드에는 GPL 라이브러리를 쓰지 않는 것으로 고객사와 합의했습니다." },
-        { "context": "review", "sentence": "이 패키지 라이선스가 AGPL이에요. 서버로만 제공해도 공개 의무가 생길 수 있어 검토가 필요해요." },
+        { "context": "review", "sentence": "이 패키지의 오픈소스 라이선스가 AGPL이에요. 서버로만 제공해도 공개 의무가 생길 수 있어 검토가 필요해요." },
         { "context": "field", "sentence": "MIT · Apache 라이선스는 표시만 하면 고쳐 배포하기 쉽지만, GPL은 공개 의무가 있어 제품에 넣기 전에 검토합니다." }
       ],
       "tags": ["법무", "오픈소스"],
@@ -12670,7 +12671,7 @@
       "interview_q": "API 버전은 언제 올리나요?",
       "interview_a": "기존 사용자를 깨뜨리는 변경일 때 올립니다. 필드 삭제 · 이름 변경 · 의미 변경이 그렇습니다. 필드 추가처럼 깨지지 않는 변경은 같은 버전에서 합니다. 새 버전을 내면 옛 버전 종료 날짜를 알리고, 옛 버전 호출 수를 보며 닫겠습니다.",
       "examples": [
-        { "context": "meeting", "sentence": "응답 구조가 바뀌니 /v2로 내고 v1은 3개월 뒤 닫겠습니다." },
+        { "context": "meeting", "sentence": "응답 구조가 바뀌니 API 버전 관리 규칙대로 /v2로 내고, v1은 3개월 뒤 닫겠습니다." },
         { "context": "review", "sentence": "필드 이름을 v1에서 바로 바꿨어요. 모바일 앱이 깨집니다." },
         { "context": "field", "sentence": "응답 모양을 바꿔야 하면 /v2를 새로 열고, /v1은 공지한 날짜까지 함께 운영한 뒤 닫습니다." }
       ],
@@ -14380,7 +14381,7 @@
       "examples": [
         { "context": "meeting", "sentence": "로컬도 운영과 같은 PostgreSQL 버전을 컨테이너로 띄워 환경을 맞추겠습니다." },
         { "context": "review", "sentence": "로컬에서는 캐시를 끄고 운영에서는 켜요. 이 차이 때문에 버그가 운영에서만 나요." },
-        { "context": "field", "sentence": "운영과 같은 구성을 docker compose로 로컬에 띄워 두면, 배포 전에 대부분의 환경 차이 문제를 미리 잡습니다." }
+        { "context": "field", "sentence": "운영과 같은 구성을 docker compose로 로컬에 띄워 개발 · 운영 환경 일치를 지키면, 배포 전에 환경 차이 문제를 대부분 미리 잡습니다." }
       ],
       "tags": ["배포", "운영"],
       "related": ["staging", "production", "environment-variable", "container", "config-overlay"],
@@ -14789,7 +14790,7 @@
       "interview_q": "알림이 너무 많이 울릴 때 어떻게 정리하나요?",
       "interview_a": "먼저 지난 알림 중 실제로 조치가 필요했던 것만 남기고, 나머지는 대시보드로 내립니다. 기준은 CPU 같은 원인보다 오류율 · 응답 시간처럼 사용자가 느끼는 증상으로 겁니다. 알림마다 무엇을 해야 하는지 런북 링크를 붙입니다.",
       "examples": [
-        { "context": "meeting", "sentence": "오류율 5%가 5분 넘게 이어지면 당번에게 전화 알림이 가게 하겠습니다." },
+        { "context": "meeting", "sentence": "오류율 5%가 5분 넘게 이어지면 당번에게 전화가 가도록 알림 설정을 하겠습니다." },
         { "context": "review", "sentence": "CPU 60% 알림이 하루 40번 울려요. 기준을 사용자 영향 지표로 바꿔 주세요." },
         { "context": "field", "sentence": "알림 메시지에 대시보드 주소와 런북 링크를 함께 붙여, 받은 사람이 바로 다음 행동을 알게 합니다." }
       ],
@@ -15072,7 +15073,7 @@
       "interview_q": "프롬프트를 고칠 때 더 나아졌는지 어떻게 확인하나요?",
       "interview_a": "기존 프롬프트와 한 가지만 바꾼 프롬프트 변형을 같은 평가셋에 돌려 점수를 비교합니다. 평균만 보지 않고 질문 유형별로도 봅니다. 나아진 변형만 버전을 올려 반영합니다.",
       "examples": [
-        { "context": "meeting", "sentence": "예시 3개 넣은 변형과 뺀 변형을 같은 평가셋으로 비교하겠습니다." },
+        { "context": "meeting", "sentence": "예시 3개를 넣은 프롬프트 변형과 뺀 변형을 같은 평가셋으로 비교하겠습니다." },
         { "context": "review", "sentence": "변형 B는 지시와 예시를 동시에 바꿔서, 무엇 때문에 좋아졌는지 알 수 없어요." },
         { "context": "field", "sentence": "프롬프트를 바꾸기 전에 변형 두세 개를 만들어 같은 질문 100개로 점수를 비교하고, 가장 나은 것만 반영합니다." }
       ],
@@ -15172,7 +15173,7 @@
       "interview_q": "평균 점수가 올랐는데도 새 모델을 바로 쓰면 안 되는 이유는?",
       "interview_a": "평균은 많은 유형의 개선에 가려 특정 유형의 큰 하락을 숨길 수 있습니다. 그래서 질문 유형별로 나눠 점수를 비교하고, 중요한 유형에서 떨어지면 반영하지 않습니다. 평가셋에 처음부터 유형 표시를 붙여 둡니다.",
       "examples": [
-        { "context": "meeting", "sentence": "새 모델은 평균 말고 환불 · 배송 · 상품 질문 세그먼트별로 점수를 보겠습니다." },
+        { "context": "meeting", "sentence": "새 모델은 평균 말고 환불 · 배송 · 상품 질문으로 나눈 세그먼트별 평가로 보겠습니다." },
         { "context": "review", "sentence": "평균은 2점 올랐지만 환불 세그먼트가 10점 떨어졌어요. 반영 보류해 주세요." },
         { "context": "field", "sentence": "평가 보고서에는 전체 평균 옆에 질문 유형별 점수 표를 함께 넣어, 떨어진 유형을 바로 보이게 합니다." }
       ],
