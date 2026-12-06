@@ -1383,9 +1383,9 @@ function pairSection(term) {
   }));
 }
 
-// 출처는 관리용 기록(sources)이다. 학습자에게 의미 있는 것만 보여 준다:
-// 강의 회차("FDE 3회차"), 유튜브·뉴스(링크). 내부 기록(기획 대화, Claude 제안)은 숨긴다.
-const PUBLIC_SOURCE_TYPES = ["lecture", "youtube", "news"];
+// 출처는 관리용 기록(sources)이다. 누구나 열어 볼 수 있는 유튜브·뉴스(링크)만 보여 준다.
+// 강의(개인 수강 이력)와 내부 기록(기획 대화, Claude 제안)은 숨긴다 (ADR-0009).
+const PUBLIC_SOURCE_TYPES = ["youtube", "news"];
 function sourceSection(term) {
   const shown = term.sources.filter((s) => PUBLIC_SOURCE_TYPES.includes(s.type));
   if (!shown.length) return null;
