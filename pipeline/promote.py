@@ -8,6 +8,10 @@
   - 넣기 전 원본을 기억해 두고, 검사에서 오류가 나면 원래대로 되돌린다
   - 성공하면 후보 파일을 pipeline/seeds/ 로 옮겨 기록으로 남긴다 (Git에 올라감)
   - 커밋은 하지 않는다. 사람이 확인하고 커밋한다
+
+품질 검사 (content_lint.py)
+  - 넣기 전에 새 카드에 콘텐츠 품질 검사를 돌린다. 오류(Q1~Q8)가 있으면 넣지 않고 멈춘다 (--dry-run도 실패)
+  - 경고(W1 · W2)는 보여 주기만 한다
 """
 import importlib.util
 import json
@@ -22,6 +26,7 @@ sys.path.insert(0, str(PIPELINE))
 import seedlib   # noqa: E402
 import aicheck   # noqa: E402
 import validate  # noqa: E402
+import content_lint  # noqa: E402
 
 
 def load_batch(path):
@@ -60,6 +65,21 @@ def check(data_path):
     return errors, warnings, data
 
 
+def lint_ok(terms):
+    """새 카드 품질 검사. 오류가 없으면 True. 경고 · 오류를 화면에 보여 준다."""
+    rows = content_lint.lint_terms(terms)
+    errors = [r for r in rows if r[2] == "오류"]
+    warns = [r for r in rows if r[2] == "경고"]
+    for tid, q, lvl, msg in errors:
+        print(f"❌ [품질 {q} {content_lint.NAME[q]}] {tid}: {msg}")
+    if warns:
+        by = content_lint.summary(warns)
+        print("⚠️  [품질 경고] " + " · ".join(f"{q} {content_lint.NAME[q]} {len(ids)}개" for q, ids in by.items()))
+    if not errors:
+        print(f"품질 검사 통과: 새 카드 {len(terms)}개 (오류 0개 · 경고 {len(warns)}개)")
+    return not errors
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
@@ -69,6 +89,8 @@ def main():
     terms, pairs = load_batch(batch)
     checks = load_checks(batch)
     print(f"후보: 용어 {len(terms)}개, 혼동 쌍 {len(pairs)}개, AI 답 검수 {len(checks)}개 ({batch.name})")
+    if not lint_ok(terms):
+        sys.exit("품질 검사 오류가 있어 넣지 않았습니다. 후보 파일을 고친 뒤 다시 실행하세요. (기준: docs/콘텐츠_작성_가이드.md 10절)")
 
     if dry:
         with tempfile.TemporaryDirectory() as tmp:

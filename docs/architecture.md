@@ -20,7 +20,7 @@ flowchart LR
     W["주간 예약 작업<br/>field-words-weekly<br/>(Claude 앱, 저장소 밖)"]
     C["pipeline/candidates/<br/>승인 전 후보 (Git 밖)"]
     R["pipeline/reports/<br/>점검·제안 보고서 (Git 밖)"]
-    P["pipeline/*.py<br/>seedlib · validate · promote<br/>preview · check_all"]
+    P["pipeline/*.py<br/>seedlib · validate · promote<br/>preview · check_all · content_lint"]
     S["schema/<br/>glossary.schema.json"]
     G["site/data/glossary.json<br/>(용어 정본)"]
   end
@@ -73,9 +73,10 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | `pipeline/validate.py` | 스키마 검사 + 참조 무결성(가리키는 대상이 실제로 있는지) 검사 | glossary.json → 오류·경고 |
 | `pipeline/seedlib.py` | 용어 묶음을 glossary.json에 기존 모양 그대로 덧붙인다. 이미 있는 id는 덮어쓰지 않고 멈춘다 | 묶음(TERMS, PAIRS) → glossary.json |
 | `pipeline/seeds/*.py` | 이미 넣은 용어 묶음의 기록. `batch_*`는 추가, `update_*`는 수정 | — |
-| `pipeline/promote.py` | 승인한 후보 묶음(용어 `TERMS` · 혼동 쌍 `PAIRS` · AI 답 검수 `AI_CHECKS`)을 넣고 검사한다. AI 답 검수는 넣을 때 `recheck_at`을 계산한다. 오류면 원래대로 되돌린다. 성공하면 후보 파일을 `seeds/`로 옮긴다. 커밋은 하지 않는다 | candidates/*.py → glossary.json |
+| `pipeline/promote.py` | 승인한 후보 묶음(용어 `TERMS` · 혼동 쌍 `PAIRS` · AI 답 검수 `AI_CHECKS`)을 넣고 검사한다. 넣기 전에 새 카드에 품질 검사(`content_lint.py`)를 돌려 오류가 있으면 멈춘다. AI 답 검수는 넣을 때 `recheck_at`을 계산한다. 오류면 원래대로 되돌린다. 성공하면 후보 파일을 `seeds/`로 옮긴다. 커밋은 하지 않는다 | candidates/*.py → glossary.json |
+| `pipeline/content_lint.py` | 콘텐츠 품질 검사(lint). 카드가 작성 가이드 10절 규칙(금지어 · 예문 상황 · 용어 포함 · 합니다체 · 면접 답 길이 · 빈 칸 · 연결 · 약어 풀이)을 지키는지 본다 (ADR-0010) | 카드 → 규칙별 오류 · 경고 |
 | `pipeline/preview.py` | 후보 묶음을 사람이 읽기 쉬운 `.md`로 만든다 | candidates/*.py → `*_미리보기.md` |
-| `pipeline/check_all.py` | 종합 점검 10가지(데이터, 규칙 시험, 비밀 값, 개인정보, 금지 파일, 캐시 버전, 외부 파일, 의존성, 내용 보강, **다시 확인할 AI 답 검수 문제**) | 저장소 → `reports/점검_날짜.md` |
+| `pipeline/check_all.py` | 종합 점검 11가지(데이터, 규칙 시험, 비밀 값, 개인정보, 금지 파일, 캐시 버전, 외부 파일, 의존성, 내용 보강, **다시 확인할 AI 답 검수 문제**, 콘텐츠 품질) | 저장소 → `reports/점검_날짜.md` |
 | `pipeline/recheck.py` | AI 답 검수 문제 "다시 확인함"(`--ok`: 확인일 = 오늘, 다시 확인할 날 다시 계산) · "내리기"(`--retire`: `retired_at` = 오늘). 커밋하지 않는다 | 문제 id → glossary.json |
 | 주간 예약 작업 `field-words-weekly` | Claude 앱의 예약 작업. 점검·수정 제안·새 용어 후보를 만든다. `site/`를 고치지 않고 커밋·배포하지 않는다 | → candidates/, reports/ |
 
@@ -87,7 +88,7 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | 단계 | 하는 일 |
 |---|---|
 | 언제 | `main`에 push할 때, 매일 한국 06:00(UTC 21:00, `schedule`), GitHub 화면에서 손으로 실행할 때 (AC-104) |
-| check ① 필드워드 | `validate.py` → 파이프라인 시험(`python -m unittest`, AI 답 검수) → `node --test tests/review.test.js` → `node --check`로 `app.js`·`review.js` 문법 검사 |
+| check ① 필드워드 | `validate.py` → 파이프라인 시험(`python -m unittest`, AI 답 검수 · 콘텐츠 품질 검사) → `node --test tests/review.test.js` → `node --check`로 `app.js`·`review.js` 문법 검사 |
 | check ② 게임 받기 | 게임 저장소 `githubleejungah/field-words-3d-lab`의 `main` 최신 커밋을 `game-src/`에 받는다(공개 저장소라 비밀 키 없음, 지난 기록 전체 — 공개 점검이 지난 커밋도 본다) (AC-102) |
 | check ③ 게임 검사 | `game-src/` 안에서 게임 검사 4가지: `check_public.mjs --no-report` → `check_problems.mjs --glossary ../site/data/glossary.json` → `node --test tests/` → `site/js/*.js` 문법 검사 (AC-103) |
 | check ④ 합치기 | `site/`를 `_site/`로 복사하고 `game-src/site/`를 `_site/game/`에 넣어 배포용 묶음(artifact)으로 올린다. 필드워드 저장소에는 아무것도 커밋하지 않는다 (AC-101 · AC-105) |
@@ -99,7 +100,7 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 - GitHub는 저장소에 60일 동안 활동이 없으면 예약 실행(`schedule`)을 멈춘다. 그때는 Actions 화면에서 다시 켠다.
 - 올리기(check)와 배포(deploy)를 다른 작업으로 나눈 이유: 같은 작업에서 연달아 하면 배포가 방금 올린 묶음을 못 찾는 일이 생겼다(2026-11-24).
 - `pipeline/`, `docs/`, `schema/`는 배포되지 않는다. 공개 사이트에는 API 키(Key: 유료 서비스용 비밀 열쇠)가 들어갈 자리가 없다.
-- `check_all.py`의 9가지 중 Actions가 돌리는 것은 데이터 검사와 규칙 시험뿐이다. 비밀 값·개인정보 검사는 관리자 PC에서만 돈다.
+- `check_all.py`의 11가지 중 Actions가 돌리는 것은 데이터 검사와 규칙 시험(콘텐츠 품질 검사 시험 포함)뿐이다. 공개 카드 전체 품질 검사는 관리자 PC에서만 돈다. 비밀 값·개인정보 검사는 관리자 PC에서만 돈다.
 - 공개 주소는 README에 "[공개 후 채우기]"로 남아 있다. 실제 Pages 주소는 **확인 필요**.
 
 ### 3-3. 공개 사이트 (`site/`) — 수강생 브라우저에서 실행

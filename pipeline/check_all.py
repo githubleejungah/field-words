@@ -15,6 +15,7 @@
   8. 의존성       파이썬 라이브러리에 새 버전이 있는지 (인터넷이 없으면 건너뜀)
   9. 내용 보강    모범 답변·함정이 빠졌거나 오래된 용어, 단계별 용어 수
  10. 다시 확인    AI 답 검수 문제 중 다시 확인할 날이 지난 것 (요구 AC-14)
+ 11. 콘텐츠 품질  공개 카드가 콘텐츠 작성 가이드를 지키는지 (content_lint.py). 오류 규칙은 경고로, 경고 규칙은 정보로 알린다
 """
 import json
 import re
@@ -30,6 +31,7 @@ REPORTS = ROOT / "pipeline" / "reports"
 sys.path.insert(0, str(ROOT / "pipeline"))
 import validate  # noqa: E402
 import aicheck  # noqa: E402
+import content_lint  # noqa: E402
 
 results = []   # (구분, 등급, 내용)  등급: 오류 / 경고 / 통과 / 정보
 
@@ -231,6 +233,20 @@ def check_rechecks(data):
             f"공식 출처로 확인 후 recheck.py {c['id']} --ok 또는 --retire")
 
 
+# ---------- 11. 콘텐츠 품질 ----------
+def check_quality(data):
+    """공개된 카드는 막지 않고 알린다. 새 카드는 promote.py가 오류에서 막는다."""
+    by = content_lint.summary(content_lint.lint_terms(data["terms"]))
+    if not by:
+        add("콘텐츠 품질", "통과", f"카드 {len(data['terms'])}개 모두 가이드 기준 통과")
+        return
+    for q in (q for q in content_lint.LEVEL if q in by):
+        ids = by[q]
+        lvl = "경고" if content_lint.LEVEL[q] == "오류" else "정보"
+        more = " …" if len(ids) > 10 else ""
+        add("콘텐츠 품질", lvl, f"{q} {content_lint.NAME[q]} {len(ids)}개: {', '.join(ids[:10])}{more}")
+
+
 def write_report():
     REPORTS.mkdir(parents=True, exist_ok=True)
     path = REPORTS / f"점검_{date.today().isoformat()}.md"
@@ -258,6 +274,7 @@ def main():
     check_dependencies()
     check_content(data)
     check_rechecks(data)
+    check_quality(data)
 
     path, errors, warns = write_report()
     icon = {"오류": "❌", "경고": "⚠️ ", "통과": "✅", "정보": "ℹ️ "}

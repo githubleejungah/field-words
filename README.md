@@ -55,6 +55,7 @@ FDE(Forward Deployed Engineer: 고객 현장에서 문제를 정의하고 바로
 | [0007](docs/adr/0007-용어-후보는-candidates-한-곳에.md) | 용어 후보는 `pipeline/candidates/` 한 곳에 모은다 |
 | [0008](docs/adr/0008-현장에선은-일반-현업-장면.md) | "현장에선"은 개인 강의·실습 이름 없이 일반 현업 장면으로 쓴다 |
 | [0009](docs/adr/0009-강의-출처는-화면에서-숨김.md) | 강의 출처는 카드 화면에서 숨긴다(데이터에는 남김) |
+| [0010](docs/adr/0010-콘텐츠-품질은-본보기와-자동-검사로.md) | 콘텐츠 품질은 본보기 카드 5개와 자동 검사(content_lint)로 지킨다 |
 
 ## 폴더
 
@@ -88,7 +89,7 @@ python -m venv .venv
 .venv/Scripts/python pipeline/check_all.py
 ```
 
-`check_all.py`는 데이터 형식, 복습 규칙 테스트, 비밀 값, 개인정보, 캐시 버전, 외부 스크립트를 한 번에 검사합니다.
+`check_all.py`는 데이터 형식, 복습 규칙 테스트, 비밀 값, 개인정보, 캐시 버전, 외부 스크립트, 콘텐츠 품질을 한 번에 검사합니다. 새 카드는 `promote.py`가 넣기 전에 품질 검사(`content_lint.py`)를 돌립니다.
 
 **복습 규칙만 시험하기**
 

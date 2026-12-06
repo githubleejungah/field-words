@@ -26,7 +26,7 @@ flowchart TD
   A["후보 묶음 작성<br/>pipeline/candidates/날짜.py<br/>(주간 작업 또는 대화)"] --> B["preview.py<br/>읽기 쉬운 미리보기 .md"]
   B --> C{"사람이 검토"}
   C -- "고칠 것 있음" --> A
-  C -- "승인" --> D["promote.py --dry-run<br/>임시 복사본에 넣고 검사"]
+  C -- "승인" --> D["promote.py --dry-run<br/>품질 검사(content_lint) 뒤<br/>임시 복사본에 넣고 검사"]
   D -- "실패" --> A
   D -- "통과" --> E["promote.py<br/>glossary.json에 추가 + 검사"]
   E -- "검사 오류" --> F["원래대로 되돌림"] --> A
