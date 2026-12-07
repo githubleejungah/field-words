@@ -20978,7 +20978,7 @@
       "difference": "폴링은 우리가 계속 물어보고, 웹훅은 일이 끝나면 상대가 먼저 알려 줍니다.",
       "visual": {
         "kind": "compare",
-        "format": "mermaid",
+        "format": "svg",
         "file": "visuals/polling-vs-webhook.svg",
         "alt": "폴링은 우리 앱이 결제사에 끝났는지 여러 번 묻고, 웹훅은 결제가 끝났을 때 결제사가 한 번 알려 준다."
       },

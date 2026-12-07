@@ -81,7 +81,8 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | 주간 예약 작업 `field-words-weekly` | Claude 앱의 예약 작업. 점검·수정 제안·새 용어 후보를 만든다. `site/`를 고치지 않고 커밋·배포하지 않는다 | → candidates/, reports/ |
 
 - 주간 예약 작업의 설정은 저장소 안에 없다. 지침은 [운영_자동화.md](운영_자동화.md)에 있다. 실제 예약 설정과 지침이 같은지는 **확인 필요**.
-- `pipeline/visuals/`에는 Mermaid 원본(`.mmd`)이 있다. SVG로 바꾸는 도구는 저장소에 없다(**확인 필요**: 수동 변환인지).
+- 그림은 `site/visuals/`에 SVG로 둔다. 첫 그림 `polling-vs-webhook.svg`(2026-12-07)는 Mermaid 변환 대신 직접 그렸다(ADR-0002 2순위, `format: "svg"`). mermaid-cli는 크로미엄을 함께 받아야 해서 쓰지 않았다. 앞으로 Mermaid로 그리면 원본 `.mmd`를 `pipeline/visuals/`에 둔다.
+- **아직 화면에 그림을 띄우는 코드가 없다.** `visual` 칸은 데이터에만 있고 `site/js/app.js`는 읽지 않는다.
 
 ### 3-2. 배포 (`.github/workflows/pages.yml`)
 
