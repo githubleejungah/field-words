@@ -355,6 +355,9 @@ details.answer[open] summary::before { content: "▾"; }
 /* .section p { margin: 0 } 보다 구체적으로 써야 간격이 적용된다 (CSS 우선순위) */
 .section .pair-diff { margin-top: 22px; line-height: 1.75; }
 .pair-diff b { display: block; margin-bottom: 4px; font-size: 15px; color: var(--muted); }
+/* 혼동 쌍 그림: 휴대폰 폭에 맞춰 줄고, 넓은 화면에서도 360px를 넘지 않는다. 그림 안에 흰 바탕이 있어 다크 모드에서도 읽힌다 */
+.pair-visual { margin: 14px 0 0; }
+.pair-visual img { display: block; width: 100%; max-width: 360px; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
 
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
 .links a, .links span {

@@ -584,6 +584,7 @@ function resultBox(term, status, chosen, quiz) {
       h("span", {}, firstSentence(x.definition)));
     parts.push(h("div", { class: "cmp" }, show(chosen, t("result.mine"), "mine"), show(term, t("result.answer"), "answer")));
     if (pair) parts.push(h("p", { class: "pair-diff" }, h("b", {}, t("card.pair.diff")), pair.difference));
+    if (pair) parts.push(pairVisual(pair));
   } else {
     parts.push(h("p", {}, firstSentence(term.definition)));
   }
@@ -1361,6 +1362,14 @@ function highlight(card, sec) {
   el.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
+// 혼동 쌍 그림 (ADR-0002). visual 칸이 있는 쌍만 그린다. 그림이 없으면 null.
+// alt 문장은 그림을 못 볼 때 대신 읽힌다. 아래쪽에 있어 화면에 들어올 때 불러온다(loading=lazy).
+function pairVisual(p) {
+  if (!p || !p.visual) return null;
+  return h("figure", { class: "pair-visual" },
+    h("img", { src: p.visual.file, alt: p.visual.alt, loading: "lazy", decoding: "async", width: "360", height: "484" }));
+}
+
 // 혼동 쌍은 confusable_pairs 한곳에만 있다. 이 용어가 들어 있는 쌍을 여기서 찾는다 (단일 진실 공급원).
 function pairSection(term) {
   const pairs = state.pairs.filter((p) => p.a === term.id || p.b === term.id);
@@ -1378,7 +1387,8 @@ function pairSection(term) {
     };
     return h("div", {},
       h("div", { class: "pair" }, box("a"), box("b")),
-      h("p", { class: "pair-diff" }, h("b", {}, t("card.pair.diff")), p.difference)
+      h("p", { class: "pair-diff" }, h("b", {}, t("card.pair.diff")), p.difference),
+      pairVisual(p)
     );
   }));
 }
