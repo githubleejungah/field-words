@@ -6,6 +6,7 @@
   - [ADR-0003](adr/0003-음성은-브라우저-내장-음성.md) 음성은 브라우저 내장 음성
   - [ADR-0004](adr/0004-운영-자동화는-점검과-제안까지.md) 운영 자동화는 점검과 제안까지
   - [ADR-0006](adr/0006-게임은-별도-저장소-배포-때-합침.md) 게임은 별도 저장소를 정본으로 두고 배포할 때 `/game/`으로 합친다 (요구 [requirements-game.md](requirements-game.md))
+  - [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md) 학습 경로는 glossary.json 안 `paths[]`, 진행은 브라우저에서 계산 (2026-12-09 사용자 승인)
 - 데이터의 주인과 정본은 [data-model.md](data-model.md), 기능별 순서는 [flows.md](flows.md)에 있다.
 
 ## 1. 한 줄 요약
@@ -126,6 +127,26 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | `#/progress` | `renderProgress` | 📈 내 기록 (잔디, 성장 그래프, 백업) |
 | `#/feedback/<id?>` | `renderFeedback` | 의견 보내기 |
 | `#/about` | `renderAbout` | 정보 · 강조 표시 고르기 · 음성 정보 |
+
+### 3-5. 학습 경로 (2026-12-09 사용자 승인, 코드 아직 없음)
+
+요구는 [requirements.md](requirements.md) "요구: FDE 입문 경로". 새 파일이나 외부 라이브러리는 없고, 아래 자리에 기능을 더한다.
+
+| 구성요소 | 더할 역할 | 요구 |
+|---|---|---|
+| `site/data/glossary.json` | `paths[]` 1개 경로(FDE 입문), 마디 4개 | AC-201, AC-202 |
+| `schema/glossary.schema.json` | `paths[]` 모양 규칙, 마디당 `terms` 최대 20개. 스키마 1.3 | AC-202 |
+| `pipeline/validate.py` | 경로가 없는 용어를 가리키면 오류, 대체된 용어면 경고 | AC-203 |
+| `pipeline/promote.py`, `preview.py` | 후보 파일의 `PATHS`를 미리보기로 보여 주고, 승인 뒤 넣는다 | AC-219 |
+| `pipeline/content_lint.py` | 태그 `palantir` 카드에 공식 출처 링크 1개 이상 | AC-220 |
+| `site/js/review.js` | 경로 상태 읽기와 쓰기(`getPath`, `setPath`), 마디별 진행 계산(`pathProgress`), 새 카드 순서 만들기(`pathOrder`). `plan`은 새 카드 순서만 받아 쓰고 복습 규칙은 그대로다 | AC-206~AC-215, AC-218 |
+| `site/js/app.js` | 새 화면 `#/path`(`renderPath`): 마디 막대 4개, 본 비율과 장기 기억 비율, 켜기와 끄기, 마디 고르기. 목록 화면에 경로 입구 1줄 | AC-206, AC-208, AC-213 |
+| `site/i18n/ko.json` | 경로 화면 문구(`path.*`) | |
+| `tests/review.test.js` | 경로 규칙 시험(가짜 저장소, 가짜 날짜) | AC-209~AC-212, AC-214 |
+
+- 경로 상태는 `fw:v1:path` 한 값뿐이다. 외부로 보내는 요청은 없다(AC-216). 백업 파일에는 `fw:` 묶음으로 자동으로 들어간다(AC-217).
+- 화면(`app.js`)은 경로 상태를 직접 쓰지 않고 `Review.setPath`를 부른다(4-3절 경계 그대로).
+- 주소 표에 `#/path` | `renderPath` | 학습 경로 화면이 더해진다.
 
 ### 3-4. 브라우저 기능 (외부 라이브러리 없음)
 
