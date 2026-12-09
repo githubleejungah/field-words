@@ -13,8 +13,13 @@
   Q6 빈 칸      비유 · 함정 · 면접 질문 · 면접 답이 모두 있다 (1절)                                               오류
   Q7 연결       related 2개 이상, tags 1개 이상                                                                  오류
   Q8 약어 풀이   expansion이 있으면 expansion_ko도 있다 (1절 expansion_ko: 약어면 필수)                          오류
+  Q9 이름 겹침   영어 이름 · 한국어 이름 · 다른 이름이 다른 카드의 이름과 같다(띄어쓰기 · 대소문자 무시) (1절 aliases)  오류
   W1 현장에선   field 예문이 있다 (3절: 선택이라 경고만)                                                          경고
   W2 예문 용어   예문마다 용어 이름이 들어 있다. 리뷰 댓글은 '이 값' 처럼 줄여 말하기도 해서 경고만                  경고
+
+Q9는 카드 한 장만으로는 못 보고 다른 카드 목록이 있어야 한다(lint_terms의 others).
+- promote.py: 새 카드를 기존 용어집 전체와 견준다. 겹치면 넣지 않는다.
+- check_all.py: 공개 카드끼리 견줘 경고로 알린다(2026-12-09 기준 41개 이름이 겹친 채로 있다).
 
 실행: python pipeline/content_lint.py            # 공개 데이터 전체 요약
      python pipeline/content_lint.py <id> ...   # 카드 몇 개만 자세히
@@ -34,9 +39,9 @@ SCENES = {"meeting", "interview", "review"}
 
 # 규칙 → 등급. 오류는 promote를 막는다.
 LEVEL = {"Q1": "오류", "Q2": "오류", "Q3": "오류", "Q4": "오류", "Q5": "오류",
-         "Q6": "오류", "Q7": "오류", "Q8": "오류", "W1": "경고", "W2": "경고"}
+         "Q6": "오류", "Q7": "오류", "Q8": "오류", "Q9": "오류", "W1": "경고", "W2": "경고"}
 NAME = {"Q1": "금지어", "Q2": "예문 상황", "Q3": "용어 포함", "Q4": "합니다체", "Q5": "면접 답 길이",
-        "Q6": "빈 칸", "Q7": "연결", "Q8": "약어 풀이", "W1": "현장에선", "W2": "예문 용어"}
+        "Q6": "빈 칸", "Q7": "연결", "Q8": "약어 풀이", "Q9": "이름 겹침", "W1": "현장에선", "W2": "예문 용어"}
 
 
 def _norm(s):
@@ -113,9 +118,53 @@ def lint_term(t):
     return out
 
 
-def lint_terms(terms):
-    """[(id, 규칙, 등급, 메시지)]"""
-    return [(t["id"], q, LEVEL[q], msg) for t in terms if not t.get("replaced_by") for q, msg in lint_term(t)]
+KIND_KO = {"term_en": "영어 이름", "term_ko": "한국어 이름", "alias": "다른 이름"}
+
+
+def _labels(t):
+    """카드의 이름표들 → [(정규화한 이름, 종류, 원래 글자)]. 검색에 쓰는 이름만 본다(id · 약어 풀이 제외)."""
+    out = [(_norm(t["term_en"]), "term_en", t["term_en"]), (_norm(t["term_ko"]), "term_ko", t["term_ko"])]
+    out += [(_norm(a), "alias", a) for a in t.get("aliases", [])]
+    return [x for x in out if x[0]]
+
+
+def name_index(cards):
+    """정규화한 이름 → [(카드 id, 종류, 원래 글자)]. 대체된 카드(replaced_by)는 화면에 없으니 뺀다."""
+    idx = {}
+    for t in cards:
+        if t.get("replaced_by"):
+            continue
+        for n, kind, raw in _labels(t):
+            idx.setdefault(n, []).append((t["id"], kind, raw))
+    return idx
+
+
+def lint_names(t, idx):
+    """Q9: 이 카드의 이름이 다른 카드의 이름과 같으면 [(Q9, 메시지)]"""
+    out, seen = [], set()
+    for n, kind, raw in _labels(t):
+        for oid, okind, oraw in idx.get(n, []):
+            if oid == t["id"] or (n, oid) in seen:
+                continue
+            seen.add((n, oid))
+            out.append(("Q9", f"{KIND_KO[kind]} '{raw}'가 {oid}의 {KIND_KO[okind]} '{oraw}'와 같음"))
+    return out
+
+
+def lint_terms(terms, others=None):
+    """[(id, 규칙, 등급, 메시지)]. others를 주면 Q9(이름 겹침)도 본다: terms 각각을 others + terms의 다른 카드와 견준다."""
+    idx = None
+    if others is not None:
+        pool = {t["id"]: t for t in others}
+        pool.update({t["id"]: t for t in terms})
+        idx = name_index(pool.values())
+    rows = []
+    for t in terms:
+        if t.get("replaced_by"):
+            continue
+        found = lint_term(t) + (lint_names(t, idx) if idx is not None else [])
+        rows += [(t["id"], q, LEVEL[q], msg) for q, msg in found]
+    return rows
 
 
 def summary(rows):
@@ -133,13 +182,14 @@ def main():
     terms = json.loads(DATA.read_text(encoding="utf-8"))["terms"]
     ids = sys.argv[1:]
     if ids:
+        idx = name_index(terms)
         for t in (t for t in terms if t["id"] in ids):
-            rows = lint_term(t)
+            rows = lint_term(t) + lint_names(t, idx)
             print(f"- {t['id']}: " + ("통과" if not rows else ""))
             for q, msg in rows:
                 print(f"    [{LEVEL[q]}] {q} {NAME[q]}: {msg}")
         return
-    by = summary(lint_terms(terms))
+    by = summary(lint_terms(terms, terms))
     print(f"카드 {len(terms)}개 품질 검사")
     for q in LEVEL:
         n = by.get(q, [])

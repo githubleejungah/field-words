@@ -66,8 +66,11 @@ def check(data_path):
 
 
 def lint_ok(terms):
-    """새 카드 품질 검사. 오류가 없으면 True. 경고 · 오류를 화면에 보여 준다."""
-    rows = content_lint.lint_terms(terms)
+    """새 카드 품질 검사. 오류가 없으면 True. 경고 · 오류를 화면에 보여 준다.
+    Q9(이름 겹침)는 기존 용어집 전체와 견준다."""
+    existing = json.loads(content_lint.DATA.read_text(encoding="utf-8"))["terms"]
+    new_ids = {t["id"] for t in terms}
+    rows = content_lint.lint_terms(terms, [t for t in existing if t["id"] not in new_ids])
     errors = [r for r in rows if r[2] == "오류"]
     warns = [r for r in rows if r[2] == "경고"]
     for tid, q, lvl, msg in errors:

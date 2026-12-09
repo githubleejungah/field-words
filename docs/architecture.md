@@ -75,7 +75,7 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | `pipeline/seedlib.py` | 용어 묶음을 glossary.json에 기존 모양 그대로 덧붙인다. 이미 있는 id는 덮어쓰지 않고 멈춘다 | 묶음(TERMS, PAIRS) → glossary.json |
 | `pipeline/seeds/*.py` | 이미 넣은 용어 묶음의 기록. `batch_*`는 추가, `update_*`는 수정 | — |
 | `pipeline/promote.py` | 승인한 후보 묶음(용어 `TERMS` · 혼동 쌍 `PAIRS` · AI 답 검수 `AI_CHECKS`)을 넣고 검사한다. 넣기 전에 새 카드에 품질 검사(`content_lint.py`)를 돌려 오류가 있으면 멈춘다. AI 답 검수는 넣을 때 `recheck_at`을 계산한다. 오류면 원래대로 되돌린다. 성공하면 후보 파일을 `seeds/`로 옮긴다. 커밋은 하지 않는다 | candidates/*.py → glossary.json |
-| `pipeline/content_lint.py` | 콘텐츠 품질 검사(lint). 카드가 작성 가이드 10절 규칙(금지어 · 예문 상황 · 용어 포함 · 합니다체 · 면접 답 길이 · 빈 칸 · 연결 · 약어 풀이)을 지키는지 본다 (ADR-0010) | 카드 → 규칙별 오류 · 경고 |
+| `pipeline/content_lint.py` | 콘텐츠 품질 검사(lint). 카드가 작성 가이드 10절 규칙(금지어 · 예문 상황 · 용어 포함 · 합니다체 · 면접 답 길이 · 빈 칸 · 연결 · 약어 풀이 · 이름 겹침)을 지키는지 본다 (ADR-0010). 이름 겹침(Q9, 2026-12-09)은 다른 카드 목록과 견준다 | 카드 → 규칙별 오류 · 경고 |
 | `pipeline/preview.py` | 후보 묶음을 사람이 읽기 쉬운 `.md`로 만든다 | candidates/*.py → `*_미리보기.md` |
 | `pipeline/check_all.py` | 종합 점검 11가지(데이터, 규칙 시험, 비밀 값, 개인정보, 금지 파일, 캐시 버전, 외부 파일, 의존성, 내용 보강, **다시 확인할 AI 답 검수 문제**, 콘텐츠 품질) | 저장소 → `reports/점검_날짜.md` |
 | `pipeline/recheck.py` | AI 답 검수 문제 "다시 확인함"(`--ok`: 확인일 = 오늘, 다시 확인할 날 다시 계산) · "내리기"(`--retire`: `retired_at` = 오늘). 커밋하지 않는다 | 문제 id → glossary.json |

@@ -300,6 +300,6 @@ A11: 답 대신 "지금 사용자 저 밖에 없어요"를 받았다. 추천 이
 
 | 항목 | 지금 상태 (2026-12-09) |
 |---|---|
-| 단계 | 요구 확인 끝(2026-12-09). 설계 문서와 ADR-0011 사용자 승인(2026-12-09). 다음은 경로 후보 파일 |
-| 다음 할 일 | ① (끝) 사용자 확인 2026-12-09 ② `docs/architecture.md`, `docs/data-model.md`(`paths[]`, 스키마 1.3, localStorage 이름), `docs/flows.md`(경로 켠 오늘의 학습 순서)와 ADR-0011 → (끝) 승인 2026-12-09 ③ 마디별 카드 목록과 새 카드 후보를 `pipeline/candidates/`에 → 승인 ④ 코드 |
+| 단계 | 요구 확인, 설계와 ADR-0011 승인(2026-12-09). 경로 후보 승인, 새 카드 14개와 혼동 쌍 1개를 넣음(828 → 842, `pipeline/seeds/batch_2026-12-09_fde-path.py`). 경로 `PATHS`(마디 4개, 72장)는 같은 파일에 있고 코드가 생기면 넣는다 |
+| 다음 할 일 | ① (끝) 사용자 확인 2026-12-09 ② `docs/architecture.md`, `docs/data-model.md`(`paths[]`, 스키마 1.3, localStorage 이름), `docs/flows.md`(경로 켠 오늘의 학습 순서)와 ADR-0011 → (끝) 승인 2026-12-09 ③ (끝) 마디별 카드 목록과 새 카드 후보 → 승인 → 새 카드 넣음 ④ 코드: 스키마 1.3, `validate.py`, `promote.py`의 `PATHS`, `content_lint.py`(태그 palantir 공식 링크, AC-220: 링크는 `learn_more` 칸), `review.js` 경로 규칙과 시험, `#/path` 화면 ⑤ 경로 넣기. 참고: `learn_more` 칸은 아직 화면에 보이지 않는다 |
 | 범위 밖 | 계산 연습(2진수, CIDR), 마디별 외부 강좌 링크, 경로 여러 개 |
