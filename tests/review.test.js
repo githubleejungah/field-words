@@ -298,3 +298,78 @@ test("D-5: 링크로 열었을 때 처음이거나 복습 날짜면 기록, 아�
   setDate("2026-11-26");
   assert.equal(Review.shouldRecordCheck("a"), false);  // 아직 복습 날짜 전
 });
+
+// ----- 학습 경로 (2026-12-10, 경로 요구 AC-204~AC-215) -----
+const PT = (id, extra = {}) => ({ id, ...extra });
+const PATH_TERMS = ["a1", "a2", "b1", "b2", "c1", "x1", "x2"].map((id) => PT(id));
+const BY_ID = Object.fromEntries([...PATH_TERMS, PT("old", { replaced_by: "b2" })].map((x) => [x.id, x]));
+const PATHS = [{ id: "p", title: "경로", sections: [
+  { id: "A", title: "마디 A", terms: ["a1", "a2"] },
+  { id: "B", title: "마디 B", terms: ["b1", "old", "ghost"] },   // old → b2, ghost는 모르는 id
+  { id: "C", title: "마디 C", terms: ["c1"] },
+] }];
+const seeCard = (id) => Review.record(id, { confidence: "sure", correct: true });
+const order = () => Review.pathOrder(PATH_TERMS, PATHS, BY_ID).terms.map((x) => x.id);
+
+test("경로: 처음엔 꺼져 있고 순서를 바꾸지 않는다 (AC-214)", () => {
+  fresh();
+  assert.equal(Review.getPath().on, false);
+  assert.deepEqual(order(), ["a1", "a2", "b1", "b2", "c1", "x1", "x2"]);
+});
+
+test("경로: 대체된 용어는 새 용어로, 모르는 id는 건너뛴다 (AC-204, AC-205)", () => {
+  fresh();
+  const prog = Review.pathProgress(PATHS[0], BY_ID);
+  assert.deepEqual(prog.sections[1].ids, ["b1", "b2"]);
+  assert.equal(prog.total, 5);
+});
+
+test("경로: 켜면 지금 마디 → 뒤 마디 → 앞 마디 → 경로 밖 순서 (AC-209, AC-207)", () => {
+  fresh();
+  Review.setPath({ on: true, path: "p" });
+  assert.deepEqual(order().slice(0, 5), ["a1", "a2", "b1", "b2", "c1"]);
+  Review.setPath({ section: "B" });   // 손으로 고른 마디 (AC-208: 잠금 없음)
+  assert.deepEqual(order().slice(0, 5), ["b1", "b2", "c1", "a1", "a2"]);
+  assert.deepEqual(order().slice(5), ["x1", "x2"]);
+});
+
+test("경로: 지금 마디를 다 보면 다음 마디로, 본 카드 수와 비율 (AC-211, AC-206, AC-213)", () => {
+  fresh();
+  Review.setPath({ on: true, path: "p", section: "A" });
+  seeCard("a1"); seeCard("a2");
+  const prog = Review.pathProgress(PATHS[0], BY_ID);
+  assert.equal(prog.current, "B");
+  assert.deepEqual(prog.sections.map((x) => x.seen), [2, 0, 0]);
+  assert.equal(prog.seenPct, 40);
+  assert.equal(order()[0], "b1");
+});
+
+test("경로: 4마디를 다 보면 done, 순서는 원래대로 (AC-212)", () => {
+  fresh();
+  Review.setPath({ on: true, path: "p" });
+  for (const id of ["a1", "a2", "b1", "b2", "c1"]) seeCard(id);
+  const r = Review.pathOrder(PATH_TERMS, PATHS, BY_ID);
+  assert.equal(r.done, true);
+  assert.deepEqual(r.terms.map((x) => x.id), PATH_TERMS.map((x) => x.id));
+});
+
+test("경로: 하루 목표와 새 카드 몫은 그대로, 새 카드만 경로 순서 (AC-210)", () => {
+  fresh();
+  const many = Array.from({ length: 30 }, (_, i) => PT(`t${i}`));
+  const paths = [{ id: "p", title: "경로", sections: [{ id: "S", title: "마디", terms: ["t20", "t21", "t22"] }] }];
+  const by = Object.fromEntries(many.map((x) => [x.id, x]));
+  const off = Review.plan(many);
+  Review.setPath({ on: true, path: "p" });
+  const on = Review.plan(Review.pathOrder(many, paths, by).terms);
+  assert.equal(on.queue.length, off.queue.length);
+  assert.equal(on.goal, 10);
+  assert.deepEqual(on.queue.slice(0, 3), ["t20", "t21", "t22"]);
+});
+
+test("경로: 상태는 fw:v1:path 하나에만, 백업에 함께 담긴다 (AC-216, AC-217)", () => {
+  const mem = fresh();
+  Review.useStore({ get: (k) => mem.get(k) ?? null, set: (k, v) => mem.set(k, v), keys: () => [...mem.keys()] });
+  Review.setPath({ on: true, path: "p", section: "B" });
+  assert.deepEqual([...mem.keys()], ["fw:v1:path"]);
+  assert.ok(Review.exportAll().data["fw:v1:path"]);
+});

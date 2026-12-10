@@ -15,6 +15,7 @@
 | 7 | 주간 자동 점검 (관리자) | 저장소 밖 예약 작업 + `check_all.py` |
 | 8 | AI 답 검수 (2026-11-24) | `review.js` `planCheck`·`recordCheck`, `app.js` `renderCheck`, `pipeline/promote.py`·`recheck.py` |
 | 9 | 게임 합쳐 배포하기 (2026-11-26) | `.github/workflows/pages.yml`, 게임 저장소 `tools/check_public.mjs`·`check_problems.mjs` |
+| 10 | 학습 경로 (2026-12-09 승인, 2026-12-10 코드) | `review.js` `pathOrder`·`pathProgress`·`plan`, `app.js` `renderPath`, `pipeline/validate.py` |
 
 ---
 
@@ -32,12 +33,16 @@ flowchart TD
   E -- "검사 오류" --> F["원래대로 되돌림"] --> A
   E -- "성공" --> G["후보 파일을 pipeline/seeds/로 옮김"]
   G --> H["앱에서 확인 (로컬 서버)"]
-  H --> I["사람이 커밋 · main에 push"]
-  I --> J["Actions check<br/>validate · 규칙 시험 · 문법 검사"]
-  J -- "실패" --> K["배포 안 함"]
-  J -- "통과" --> L["Actions deploy<br/>site/ → GitHub Pages"]
+  H --> I["사람이 커밋 승인<br/>content/ 브랜치 push · PR"]
+  I --> J["Actions check (PR)<br/>validate · 규칙 시험 · 문법 검사"]
+  J -- "실패" --> K["합칠 수 없음<br/>고쳐서 다시 push"]
+  J -- "통과" --> M{"사람이 PR 합치기"}
+  M --> N["Actions check (main)"]
+  N -- "통과" --> L["Actions deploy<br/>site/ → GitHub Pages"]
+  N -- "실패" --> K2["배포 안 함"]
 ```
 
+- 2026-12-10부터 main에 바로 push하지 않는다. 브랜치와 PR로 하고 합치기는 사람이 누른다([ADR-0012](adr/0012-작업은-브랜치와-PR로.md)). 코드가 바뀌는 다른 작업도 같은 길을 탄다.
 - 공개 전에는 [공개_체크리스트.md](공개_체크리스트.md)를 확인한다. 특히 "데이터 한계 안내문"을 올렸는지 사람에게 묻는다.
 - 이미 공개한 용어를 고칠 때는 `pipeline/seeds/update_*.py`처럼 수정 스크립트를 쓴 기록이 있다. 직접 고칠 때의 절차는 문서에 없다(**확인 필요**).
 
@@ -280,3 +285,58 @@ flowchart TD
 - 게임 입구는 첫 화면 오늘 카드 안 "내 기록" 바로 아래 줄이다. 맨 아래 링크도 남긴다. 둘 다 같은 주소 아래 `game/`을 가리킨다(AC-106).
 - 2026-12-05(AC-111~113): 게임 줄은 세이지색 강조 카드(탑 아이콘 · 이름 · 한 줄 설명 · [시작 ▶])로 보여 준다. 오늘 카드를 다 마친 화면에도 [코드 가려 보기 게임 하러 가기] 버튼 1개를 둔다. "내 기록" 화면 숫자 칸 바로 아래에도 같은 카드를 둔다(AC-114, Q9). 세 곳 모두 게임 기록(`cm:v1:*`)은 읽지 않는다.
 - 합친 주소가 휴대폰에서 확인되면 게임 저장소의 따로 된 Pages를 끈다(AC-109, 사람이 1번).
+
+## 10. 학습 경로 (2026-12-09 사용자 승인, 2026-12-10 코드)
+
+요구는 [requirements.md](requirements.md) "요구: FDE 입문 경로", 결정은 [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md)이다.
+
+### 10-1. 오늘의 학습에서 새 카드 순서 정하기 (`Review.pathOrder`, AC-209~AC-212)
+
+경로는 **새 카드의 순서만** 바꾼다. 복습 카드, 하루 목표, 새 카드 몫(30%)은 2-1절 그대로다(AC-210).
+
+```mermaid
+flowchart TD
+  S["#/study 진입"] --> A{"경로가 켜져 있나<br/>(fw:v1:path.on)"}
+  A -- "아니오 (처음 기본값: AC-214)" --> D["새 카드 = glossary.json 순서 (지금 그대로)"]
+  A -- "예" --> B["마디마다 아직 안 본 카드 목록<br/>replaced_by는 새 용어로, 모르는 id는 건너뜀 (AC-204, AC-205)"]
+  B --> C{"손으로 고른 마디에<br/>새 카드가 남았나 (AS-204)"}
+  C -- "예" --> CUR["지금 마디 = 고른 마디"]
+  C -- "아니오 또는 안 고름" --> AUTO{"새 카드가 남은 마디가 있나"}
+  AUTO -- "있음" --> CUR2["지금 마디 = 새 카드가 남은 첫 마디 (AC-207)"]
+  AUTO -- "없음" --> END["경로를 다 봤다는 안내 1줄 (AC-212, AS-203)"] --> D
+  CUR --> O["새 카드 순서 =<br/>지금 마디의 안 본 카드 →<br/>뒤 마디들의 안 본 카드 → 앞 마디들의 안 본 카드 →<br/>경로 밖 카드 (glossary.json 순서)"]
+  CUR2 --> O
+  O --> P["Review.plan<br/>복습 규칙 그대로, 새 카드 자리만큼 앞에서부터 꺼냄 (AC-209, AC-211)"]
+  D --> P
+```
+
+- 지금 마디의 새 카드가 새 카드 자리보다 적으면 다음 마디에서 이어서 꺼낸다(AC-211). 같은 순서 목록 안에 이미 들어 있어서 따로 처리하지 않는다.
+- 4마디를 다 보면 순서 목록이 경로 밖 카드만 남아 지금과 같아진다. 경로는 켜진 채로 둔다(AS-203).
+- 켜기나 끄기는 다음에 꺼내는 새 카드부터 적용한다(AC-215). 이미 만든 오늘 목록의 카드는 바꾸지 않는다.
+
+### 10-2. 경로 화면 (`#/path`, AC-206~AC-208, AC-213)
+
+```mermaid
+flowchart TD
+  E["목록 화면의 경로 입구 1줄<br/>또는 내 기록"] --> V["#/path<br/>Review.pathProgress(paths, terms)"]
+  V --> BAR["마디 4개 막대: 본 카드 / 마디 카드<br/>본 카드 = fw:v1:review 기록이 있는 카드"]
+  V --> NUM["숫자 2개: 경로 본 비율(%), 장기 기억 비율(%)"]
+  V --> BTN{"누른 것"}
+  BTN -- "이 경로로 공부하기 / 그만하기" --> T["Review.setPath({ on })"]
+  BTN -- "마디 고르기" --> M["Review.setPath({ section })<br/>잠긴 마디 없음 (AC-208)"]
+  BTN -- "오늘의 학습 시작" --> S["#/study (10-1)"]
+  T --> V
+  M --> V
+```
+
+- localStorage를 못 쓰면 경로 상태를 메모리에만 둔다. 새로고침하면 꺼진 상태로 돌아간다(AC-218).
+
+### 10-3. 경로를 공개하기 (관리자, AC-203, AC-219~AC-221)
+
+1절 "새 용어를 공개하기"와 같다. 차이만 적는다.
+
+1. 새 카드 후보(Binary, Subnet, Ontology, Palantir Foundry 등)를 `pipeline/candidates/날짜_주제_용어후보.md`에 줄로 모은다(ADR-0007).
+2. 다듬은 카드(`TERMS`)와 경로(`PATHS`)를 한 후보 파일 `pipeline/candidates/날짜_fde-path.py`에 쓴다. 제품 카드에는 태그 `palantir`와 공식 문서 출처를 단다.
+3. `preview.py`가 마디별 카드 목록과 순서를 보여 준다. 사람이 개념 카드가 제품 카드보다 앞인지(AC-221)와 마디당 20개 이하인지 본다.
+4. `promote.py`가 카드를 먼저, 경로를 나중에 넣는다. 경로가 없는 카드를 가리키면 `validate.py` 오류로 되돌린다(AC-203).
+5. 사람이 커밋하고 push한다. Actions의 `validate.py`가 한 번 더 막는다.

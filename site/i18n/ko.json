@@ -284,5 +284,22 @@
   "aic.card.open": "AI 답 검수 풀기 ({type})",
   "fb.kind.aicheck": "AI 답 검수 정답이 틀렸어요",
   "aic.tag.wrong": "틀린 곳",
-  "aic.tag.chosen": "내가 고른 것"
+  "aic.tag.chosen": "내가 고른 것",
+  "card.learnmore": "더 알아보기",
+  "path.link.off": "배울 순서대로 묶은 {n}장. 켜면 새 카드가 이 순서로 나와요",
+  "path.link.on": "지금 마디: {s} {n}/{m}",
+  "path.link.done": "경로 카드를 모두 봤어요",
+  "path.none": "아직 학습 경로가 없어요.",
+  "path.on": "이 경로로 공부하기",
+  "path.off": "경로 그만하기",
+  "path.start": "오늘의 학습 시작",
+  "path.on.note": "새 카드를 지금 마디부터 순서대로 꺼내요. 복습과 하루 목표는 그대로예요.",
+  "path.off.note": "켜면 오늘의 학습의 새 카드가 이 순서로 나와요. 복습과 하루 목표는 그대로예요.",
+  "path.done": "경로 카드를 모두 봤어요. 새 카드는 원래 순서로 나와요.",
+  "path.seen": "본 카드",
+  "path.of": "{m}장 중 {n}장",
+  "path.sections": "마디",
+  "path.pick": "마디를 누르면 그 마디부터 공부해요. 잠긴 마디는 없어요.",
+  "path.current": "지금",
+  "path.bar.aria": "{m}장 중 {n}장 봄"
 }
