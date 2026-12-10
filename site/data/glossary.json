@@ -403,7 +403,7 @@
       "id": "schema",
       "term_en": "Schema",
       "term_ko": "스키마",
-      "aliases": ["스키머", "데이터 구조 규칙", "JSON 스키마"],
+      "aliases": ["스키머", "데이터 구조 규칙"],
       "pronunciation": { "ko": "스키마", "read_as": "word", "ipa": "ˈskimə" },
       "stage": "design",
       "level": 2,
@@ -422,7 +422,7 @@
       "prerequisites": ["json"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (glossary.json 설계)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "data-modeling",
@@ -1235,7 +1235,7 @@
       "id": "cache",
       "term_en": "Cache",
       "term_ko": "캐시",
-      "aliases": ["캐싱", "캐쉬", "캐시 버스팅"],
+      "aliases": ["캐싱", "캐쉬"],
       "pronunciation": { "ko": "캐시", "read_as": "word", "ipa": "kæʃ" },
       "stage": "deploy",
       "also_stages": ["operate"],
@@ -1254,13 +1254,13 @@
       "related": ["deployment", "cache-busting", "cdn", "redis"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (캐시 때문에 옛 화면이 보인 문제)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "pwa",
       "term_en": "PWA",
       "term_ko": "프로그레시브 웹 앱",
-      "aliases": ["피더블유에이", "웹앱", "홈 화면에 추가"],
+      "aliases": ["피더블유에이", "홈 화면에 추가"],
       "expansion": "Progressive Web App",
       "expansion_ko": "Progressive(점진적으로 기능이 더해지는) Web(웹) App(앱) → 앱처럼 설치해 쓰는 웹사이트",
       "pronunciation": { "ko": "피더블유에이", "read_as": "letters", "ipa": "ˌpi ˌdʌbəljuˈeɪ" },
@@ -1280,7 +1280,7 @@
       "related": ["static-site", "cache"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (앱 스토어 배포 검토)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "serverless",
@@ -1405,7 +1405,7 @@
       "id": "availability",
       "term_en": "Availability",
       "term_ko": "가용성",
-      "aliases": ["가동률", "업타임", "uptime"],
+      "aliases": [],
       "pronunciation": { "ko": "어베일러빌리티", "read_as": "word", "ipa": "əˌveɪləˈbɪləti", "note": "회의에서는 '가용성' 또는 '가동률'이라고 말합니다" },
       "stage": "operate",
       "also_stages": ["design"],
@@ -1423,7 +1423,7 @@
       "related": ["sla", "monitoring"],
       "sources": [{ "type": "claude", "label": "Claude 제안 (프로젝트 지도 ⑥단계)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "root-cause-analysis",
@@ -1476,7 +1476,7 @@
       "id": "rate-limit",
       "term_en": "Rate Limit",
       "term_ko": "호출 한도",
-      "aliases": ["레이트 리밋", "요청 제한", "쓰로틀링", "throttling", "429", "분당 토큰 한도", "Tokens Per Minute"],
+      "aliases": ["레이트 리밋", "요청 제한", "쓰로틀링", "throttling", "분당 토큰 한도", "Tokens Per Minute"],
       "pronunciation": { "ko": "레이트 리밋", "read_as": "word", "ipa": "ˈreɪt ˌlɪmɪt" },
       "stage": "operate",
       "also_stages": ["build"],
@@ -1495,7 +1495,7 @@
       "prerequisites": ["api"],
       "sources": [{ "type": "planning", "label": "기획 2026-11-10 (API 호출 한도 함정)", "date": "2026-11-10" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-12-07"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "token",
@@ -1741,7 +1741,7 @@
       "id": "de-identification",
       "term_en": "De-identification",
       "term_ko": "비식별화",
-      "aliases": ["가명 처리", "익명화", "마스킹", "비식별 처리"],
+      "aliases": ["가명 처리", "익명화", "비식별 처리"],
       "pronunciation": { "ko": "디아이덴티피케이션", "read_as": "word", "ipa": "ˌdiaɪˌdɛntəfəˈkeɪʃən", "note": "회의에서는 대부분 '비식별화' 또는 '가명 처리'라고 말합니다" },
       "stage": "secure",
       "also_stages": ["build"],
@@ -1759,13 +1759,13 @@
       "related": ["data-minimization", "pii", "data-masking"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "multi-tenancy",
       "term_en": "Multi-tenancy",
       "term_ko": "멀티테넌시",
-      "aliases": ["멀티 테넌시", "다중 고객 구조", "테넌트"],
+      "aliases": ["멀티 테넌시", "다중 고객 구조"],
       "pronunciation": { "ko": "멀티테넌시", "read_as": "word", "ipa": "ˌmʌltiˈtɛnənsi", "note": "고객사 하나하나를 '테넌트(세입자)'라고 부릅니다" },
       "stage": "grow",
       "also_stages": ["design"],
@@ -1783,7 +1783,7 @@
       "related": ["scalability", "least-privilege"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "i18n",
@@ -2113,7 +2113,7 @@
       "id": "orchestration",
       "term_en": "Orchestration",
       "term_ko": "오케스트레이션",
-      "aliases": ["오케스트레이터", "멀티 에이전트", "작업 조율", "Agent Orchestrator", "에이전트 오케스트레이터"],
+      "aliases": ["오케스트레이터", "작업 조율", "Agent Orchestrator", "에이전트 오케스트레이터"],
       "pronunciation": { "ko": "오케스트레이션", "read_as": "word", "ipa": "ˌɔrkəˈstreɪʃən" },
       "stage": "automate",
       "also_stages": ["design"],
@@ -2132,13 +2132,13 @@
       "prerequisites": ["ai-agent"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "llmops",
       "term_en": "LLMOps",
       "term_ko": "LLM 운영",
-      "aliases": ["엘엘엠옵스", "LLM 운영 관리", "MLOps", "GenAIOps", "생성형 AI 운영"],
+      "aliases": ["엘엘엠옵스", "LLM 운영 관리", "GenAIOps", "생성형 AI 운영"],
       "expansion": "LLM Operations",
       "expansion_ko": "LLM(대규모 언어 모델) Operations(운영) → LLM 기능을 배포 후에도 관리하는 운영 방식",
       "pronunciation": { "ko": "엘엘엠 옵스", "read_as": "mixed", "ipa": "ˌɛlɛlˈɛm ˌɑps", "tts": "L L M ops" },
@@ -2159,7 +2159,7 @@
       "prerequisites": ["llm"],
       "sources": [{ "type": "conversation", "label": "기획 대화", "date": "2026-11-09" }],
       "created_at": "2026-11-10",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "feedback-loop",
@@ -2573,7 +2573,7 @@
       "id": "container",
       "term_en": "Container",
       "term_ko": "컨테이너",
-      "aliases": ["도커", "Docker", "컨테이너 이미지"],
+      "aliases": ["도커", "Docker"],
       "pronunciation": { "ko": "컨테이너", "read_as": "word", "ipa": "kənˈteɪnər" },
       "stage": "deploy",
       "also_stages": ["build"],
@@ -2591,7 +2591,7 @@
       "related": ["environment-variable", "deployment"],
       "sources": [{ "type": "lecture", "label": "강의 용어 해설집 2026-11-06 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-11" }],
       "created_at": "2026-11-11",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "monolith",
@@ -2672,7 +2672,7 @@
       "id": "nosql",
       "term_en": "NoSQL",
       "term_ko": "NoSQL 데이터베이스",
-      "aliases": ["노에스큐엘", "문서형 DB", "MongoDB"],
+      "aliases": ["노에스큐엘", "문서형 DB"],
       "expansion": "Not Only SQL",
       "expansion_ko": "SQL만은 아니다 → 표 말고 다른 모양으로도 저장",
       "pronunciation": { "ko": "노에스큐엘", "read_as": "mixed", "ipa": "ˌnoʊˌɛskjuˈɛl", "tts": "no S Q L", "note": "'노시퀄'이라고도 합니다" },
@@ -2692,7 +2692,7 @@
       "related": ["rdb", "json", "schema"],
       "sources": [{ "type": "lecture", "label": "강의 용어 해설집 2026-11-06 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-11" }],
       "created_at": "2026-11-11",
-      "updated_at": "2026-11-12"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "embedding",
@@ -3410,7 +3410,7 @@
       "id": "llm-token",
       "term_en": "Token (LLM)",
       "term_ko": "LLM 토큰",
-      "aliases": ["토큰", "입력 토큰", "출력 토큰", "글자 조각"],
+      "aliases": ["입력 토큰", "출력 토큰", "글자 조각"],
       "pronunciation": { "ko": "토큰", "read_as": "word", "ipa": "ˈtoʊkən" },
       "stage": "automate",
       "also_stages": ["operate"],
@@ -3429,7 +3429,7 @@
       "prerequisites": ["llm"],
       "sources": [{ "type": "lecture", "label": "FDE 강의 1회차 2026-11-13 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-13" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "zero-shot",
@@ -3829,7 +3829,7 @@
       "id": "iac",
       "term_en": "IaC",
       "term_ko": "코드형 인프라",
-      "aliases": ["인프라 코드", "Terraform", "Bicep"],
+      "aliases": ["인프라 코드", "Terraform"],
       "expansion": "Infrastructure as Code",
       "expansion_ko": "인프라를 코드로 → 서버·네트워크 설정을 코드 파일로 적어 자동으로 만듦",
       "pronunciation": { "ko": "아이에이씨", "read_as": "letters", "ipa": "ˌaɪeɪˈsi" },
@@ -3849,7 +3849,7 @@
       "related": ["pipeline", "ci-cd", "staging"],
       "sources": [{ "type": "claude", "label": "Claude 제안 (서버·인프라 공통 용어 점검 2026-11-13)", "date": "2026-11-13" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "dns",
@@ -4318,7 +4318,7 @@
       "id": "data-labeling",
       "term_en": "Data Labeling",
       "term_ko": "데이터 라벨링",
-      "aliases": ["라벨링", "레이블링", "어노테이션", "데이터 주석"],
+      "aliases": ["라벨링", "레이블링", "데이터 주석"],
       "pronunciation": { "ko": "데이터 라벨링", "read_as": "word", "ipa": "ˈdeɪtə ˈleɪbəlɪŋ" },
       "stage": "build",
       "also_stages": ["test"],
@@ -4336,7 +4336,7 @@
       "related": ["evaluation-dataset", "de-identification", "human-in-the-loop"],
       "sources": [{ "type": "lecture", "label": "FDE 강의 2회차 2026-11-14 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-14" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "model-serving",
@@ -4487,7 +4487,7 @@
       "id": "full-text-search",
       "term_en": "Full-text Search",
       "term_ko": "전문 검색",
-      "aliases": ["풀텍스트 검색", "키워드 검색", "BM25", "어휘 검색"],
+      "aliases": ["풀텍스트 검색", "키워드 검색", "어휘 검색"],
       "pronunciation": { "ko": "풀텍스트 서치", "read_as": "word", "ipa": "ˌfʊlˈtɛkst sɝtʃ", "note": "여기서 '전문'은 '모든 글(全文)'이라는 뜻입니다" },
       "stage": "build",
       "also_stages": ["automate"],
@@ -4505,7 +4505,7 @@
       "related": ["vector-db", "embedding", "rag"],
       "sources": [{ "type": "lecture", "label": "FDE 강의 2회차 2026-11-14 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-14" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "reranking",
@@ -4949,7 +4949,7 @@
       "id": "distributed-tracing",
       "term_en": "Distributed Tracing",
       "term_ko": "분산 추적",
-      "aliases": ["트레이싱", "트레이스", "트레이스 ID", "분산 트레이싱"],
+      "aliases": ["트레이싱", "트레이스", "분산 트레이싱"],
       "pronunciation": { "ko": "디스트리뷰티드 트레이싱", "read_as": "word", "ipa": "dɪˈstrɪbjətɪd ˈtreɪsɪŋ" },
       "stage": "operate",
       "level": 3,
@@ -4966,13 +4966,13 @@
       "related": ["observability", "log", "monitoring", "msa"],
       "sources": [{ "type": "lecture", "label": "FDE 강의 1회차 2026-11-13 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-13" }, { "type": "lecture", "label": "FDE 강의 2회차 2026-11-14 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-14" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "secret-management",
       "term_en": "Secret Management",
       "term_ko": "비밀 정보 관리",
-      "aliases": ["시크릿 관리", "비밀 관리", "키 관리", "Key Vault"],
+      "aliases": ["시크릿 관리", "비밀 관리", "키 관리"],
       "pronunciation": { "ko": "시크릿 매니지먼트", "read_as": "word", "ipa": "ˈsikrɪt ˈmænɪdʒmənt" },
       "stage": "secure",
       "also_stages": ["deploy", "operate"],
@@ -4990,7 +4990,7 @@
       "related": ["environment-variable", "least-privilege", "authentication", "supply-chain-attack"],
       "sources": [{ "type": "lecture", "label": "FDE 강의 1회차 2026-11-13 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-13" }, { "type": "lecture", "label": "FDE 강의 2회차 2026-11-14 (용어 목록만 참고, 설명은 새로 씀)", "date": "2026-11-14" }],
       "created_at": "2026-11-17",
-      "updated_at": "2026-11-17"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "web-crawling",
@@ -5352,7 +5352,7 @@
       "id": "north-star-metric",
       "term_en": "North Star Metric",
       "term_ko": "북극성 지표",
-      "aliases": ["노스스타 지표", "노스 스타 메트릭", "NSM", "핵심 지표"],
+      "aliases": ["노스스타 지표", "노스 스타 메트릭", "NSM"],
       "pronunciation": { "ko": "노스 스타 메트릭", "read_as": "word", "note": "회의에서는 '북극성 지표'나 '노스스타'라고 줄여 말합니다" },
       "stage": "grow",
       "also_stages": ["discovery"],
@@ -5371,7 +5371,7 @@
       "related": ["retention", "baseline", "kpi"],
       "sources": [{ "type": "claude", "label": "Claude 주간 후보 (2026-11-24)", "date": "2026-11-27" }],
       "created_at": "2026-11-27",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "retention",
@@ -7396,7 +7396,7 @@
       "id": "soar",
       "term_en": "SOAR",
       "term_ko": "보안 오케스트레이션 · 자동 대응",
-      "aliases": ["소어", "플레이북", "playbook", "보안 자동 대응"],
+      "aliases": ["소어", "플레이북", "보안 자동 대응"],
       "expansion": "Security Orchestration, Automation and Response",
       "expansion_ko": "Security(보안) Orchestration(여러 도구 조율) Automation(자동화) and Response(대응) → 보안 대응 절차를 자동으로 돌리는 시스템",
       "pronunciation": { "ko": "소어", "read_as": "word", "ipa": "ˈsɔɹ" },
@@ -7418,7 +7418,7 @@
       "prerequisites": ["siem"],
       "sources": [{ "type": "lecture", "label": "매치업 클라우드 보안 아키텍트 1~6차시 · 과제물 · 퀴즈 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-02" }],
       "created_at": "2026-12-02",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "edr",
@@ -7479,7 +7479,7 @@
       "id": "cspm",
       "term_en": "CSPM",
       "term_ko": "클라우드 보안 태세 관리",
-      "aliases": ["씨에스피엠", "보안 태세 관리", "보안 점수", "secure score", "Defender for Cloud"],
+      "aliases": ["씨에스피엠", "보안 태세 관리", "보안 점수", "secure score"],
       "expansion": "Cloud Security Posture Management",
       "expansion_ko": "Cloud(클라우드) Security(보안) Posture(태세 · 자세) Management(관리) → 클라우드 설정이 안전한지 계속 점검하는 관리",
       "pronunciation": { "ko": "씨에스피엠", "read_as": "letters" },
@@ -7500,7 +7500,7 @@
       "related": ["vulnerability-assessment", "azure-policy", "shared-responsibility-model", "siem"],
       "sources": [{ "type": "lecture", "label": "매치업 클라우드 보안 아키텍트 1~6차시 · 과제물 · 퀴즈 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-02" }],
       "created_at": "2026-12-02",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "cyber-kill-chain",
@@ -8437,7 +8437,7 @@
       "id": "ingress",
       "term_en": "Ingress",
       "term_ko": "인그레스 (클러스터 들어오는 문)",
-      "aliases": ["인그레스", "Ingress Controller", "인그레스 컨트롤러", "진입점"],
+      "aliases": ["인그레스", "Ingress Controller", "인그레스 컨트롤러"],
       "pronunciation": { "ko": "인그레스", "read_as": "word", "ipa": "ˈɪnɡɹɛs" },
       "stage": "deploy",
       "also_stages": ["design"],
@@ -8457,7 +8457,7 @@
       "prerequisites": ["kubernetes", "load-balancer"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "application-gateway-for-containers",
@@ -8565,7 +8565,7 @@
       "id": "azure-managed-redis",
       "term_en": "Azure Managed Redis",
       "term_ko": "Azure 관리형 레디스",
-      "aliases": ["관리형 Redis", "Azure Cache for Redis", "레디스", "Redis"],
+      "aliases": ["관리형 Redis", "Azure Cache for Redis"],
       "pronunciation": { "ko": "애저 매니지드 레디스", "read_as": "word", "ipa": "ˈæʒɚ ˈmænɪdʒd ˈɹɛdɪs" },
       "stage": "deploy",
       "also_stages": ["design"],
@@ -8584,7 +8584,7 @@
       "related": ["cache", "stateless", "rate-limit", "nosql"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "azure-ai-search",
@@ -8665,7 +8665,7 @@
       "id": "azure-cli",
       "term_en": "Azure CLI",
       "term_ko": "Azure 명령줄 도구",
-      "aliases": ["az", "애저 CLI", "az cli", "명령줄 도구"],
+      "aliases": ["애저 CLI", "az cli", "명령줄 도구", "az 명령"],
       "pronunciation": { "ko": "애저 씨엘아이", "read_as": "mixed", "ipa": "ˈæʒɚ ˌsiˌɛlˈaɪ" },
       "stage": "deploy",
       "also_stages": ["operate"],
@@ -8684,7 +8684,7 @@
       "related": ["iac", "resource-group", "ci-cd", "provision"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "provision",
@@ -8893,7 +8893,7 @@
       "id": "github-actions",
       "term_en": "GitHub Actions",
       "term_ko": "깃허브 액션",
-      "aliases": ["깃허브 액션", "GH Actions", "워크플로", ".github/workflows"],
+      "aliases": ["깃허브 액션", "GH Actions", ".github/workflows"],
       "pronunciation": { "ko": "깃허브 액션스", "read_as": "word", "ipa": "ˈɡɪthʌb ˈækʃənz" },
       "stage": "deploy",
       "also_stages": ["test", "automate"],
@@ -8912,7 +8912,7 @@
       "related": ["ci-cd", "jenkins", "pipeline", "quality-gate", "secret-management", "oidc"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "claude-md",
@@ -9196,7 +9196,7 @@
       "id": "litellm",
       "term_en": "LiteLLM",
       "term_ko": "라이트LLM",
-      "aliases": ["라이트엘엘엠", "LiteLLM Proxy", "LLM 프록시"],
+      "aliases": ["라이트엘엘엠", "LiteLLM Proxy"],
       "pronunciation": { "ko": "라이트 엘엘엠", "read_as": "mixed", "ipa": "laɪt ˌɛlˌɛlˈɛm" },
       "stage": "build",
       "also_stages": ["operate"],
@@ -9216,7 +9216,7 @@
       "prerequisites": ["ai-gateway"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "embedding-model",
@@ -9375,7 +9375,7 @@
       "id": "acceptance-test",
       "term_en": "Acceptance Test",
       "term_ko": "인수 테스트",
-      "aliases": ["인수 시험", "UAT", "사용자 인수 테스트", "검수 테스트"],
+      "aliases": ["인수 시험", "검수 테스트"],
       "pronunciation": { "ko": "억셉턴스 테스트", "read_as": "word", "ipa": "əkˈsɛptəns tɛst" },
       "stage": "test",
       "also_stages": ["discovery"],
@@ -9395,7 +9395,7 @@
       "prerequisites": ["acceptance-criteria"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "definition-of-done",
@@ -9531,7 +9531,7 @@
       "id": "computer-use",
       "term_en": "Computer Use",
       "term_ko": "컴퓨터 사용 (AI가 화면 조작)",
-      "aliases": ["컴퓨터 유즈", "Computer Use", "브라우저 자동화", "화면 조작 에이전트"],
+      "aliases": ["컴퓨터 유즈", "Computer Use", "화면 조작 에이전트"],
       "pronunciation": { "ko": "컴퓨터 유즈", "read_as": "word", "ipa": "kəmˈpjutɚ juz" },
       "stage": "automate",
       "also_stages": ["build", "secure"],
@@ -9550,13 +9550,13 @@
       "related": ["ai-agent", "prompt-injection", "human-in-the-loop", "least-privilege", "tool-calling"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "gpl",
       "term_en": "GPL",
       "term_ko": "GPL 라이선스",
-      "aliases": ["지피엘", "GNU GPL", "카피레프트", "copyleft"],
+      "aliases": ["지피엘", "GNU GPL"],
       "expansion": "GNU General Public License",
       "expansion_ko": "GNU(그누 프로젝트) General(일반) Public(공중) License(사용 허가) → 그누 일반 공중 사용 허가서",
       "pronunciation": { "ko": "지피엘", "read_as": "letters", "ipa": "ˌdʒi ˌpi ˈɛl" },
@@ -9577,7 +9577,7 @@
       "related": ["library", "supply-chain-attack", "framework"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "system-prompt",
@@ -9738,7 +9738,7 @@
       "id": "multi-turn",
       "term_en": "Multi-turn",
       "term_ko": "멀티턴 (여러 차례 대화)",
-      "aliases": ["멀티턴 대화", "다회차 대화", "multi-turn conversation", "싱글턴"],
+      "aliases": ["멀티턴 대화", "다회차 대화", "multi-turn conversation", "단일 턴"],
       "pronunciation": { "ko": "멀티 턴", "read_as": "word", "ipa": "ˈmʌlti tɝn" },
       "stage": "design",
       "also_stages": ["build"],
@@ -9757,7 +9757,7 @@
       "related": ["clarifying-question", "context-window", "compound-intent", "query-routing"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 4주차(11/21) 녹취 · 교재 3 · 4주차 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "compound-intent",
@@ -11797,7 +11797,7 @@
       "id": "uat",
       "term_en": "UAT",
       "term_ko": "사용자 인수 테스트",
-      "aliases": ["유에이티", "인수 테스트", "사용자 승인 테스트", "User Acceptance Test"],
+      "aliases": ["유에이티", "사용자 승인 테스트", "User Acceptance Test"],
       "expansion": "User Acceptance Testing",
       "expansion_ko": "User(사용자) Acceptance(인수, 받아들임) Testing(시험) → 사용자 인수 테스트. '사용자 승인 테스트'라고도 합니다",
       "pronunciation": { "ko": "유에이티", "read_as": "letters" },
@@ -11818,7 +11818,7 @@
       "related": ["acceptance-criteria", "e2e-test", "staging", "scope-creep"],
       "sources": [{ "type": "claude", "label": "Claude 주간 후보 (2026-12-01)", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-05"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "test-pyramid",
@@ -12249,7 +12249,7 @@
       "id": "statefulset",
       "term_en": "StatefulSet",
       "term_ko": "스테이트풀셋",
-      "aliases": ["스테이트풀 셋", "Stateful Set", "상태 있는 파드 묶음", "Deployment"],
+      "aliases": ["스테이트풀 셋", "Stateful Set", "상태 있는 파드 묶음"],
       "pronunciation": { "ko": "스테이트풀셋", "read_as": "word", "ipa": "ˈsteɪtfəl sɛt" },
       "stage": "deploy",
       "also_stages": ["operate"],
@@ -12269,7 +12269,7 @@
       "prerequisites": ["kubernetes"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "network-policy",
@@ -12554,7 +12554,7 @@
       "id": "short-lived-token",
       "term_en": "Short-lived Token",
       "term_ko": "단기 토큰",
-      "aliases": ["짧은 수명 토큰", "임시 토큰", "access token", "만료 토큰"],
+      "aliases": ["짧은 수명 토큰", "임시 토큰", "만료 토큰"],
       "pronunciation": { "ko": "쇼트 리브드 토큰", "read_as": "word", "ipa": "ʃɔɹt lɪvd ˈtoʊkən" },
       "stage": "secure",
       "also_stages": ["build"],
@@ -12574,7 +12574,7 @@
       "prerequisites": ["token"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "pii",
@@ -12660,7 +12660,7 @@
       "id": "api-versioning",
       "term_en": "API Versioning",
       "term_ko": "API 버전 관리",
-      "aliases": ["API 버저닝", "v1 v2", "버전 관리"],
+      "aliases": ["API 버저닝", "v1 v2"],
       "pronunciation": { "ko": "에이피아이 버저닝", "read_as": "mixed", "ipa": "ˌeɪ ˌpi ˈaɪ ˈvɝʒənɪŋ" },
       "stage": "design",
       "also_stages": ["build", "operate"],
@@ -12679,7 +12679,7 @@
       "related": ["api", "rest", "contract", "openapi"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 5 · 6주차(11/27 · 11/28) 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-05" }],
       "created_at": "2026-12-05",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "sync-async",
@@ -13800,7 +13800,7 @@
       "id": "permission-rule",
       "term_en": "Permission Rule (allow / ask / deny)",
       "term_ko": "권한 규칙",
-      "aliases": ["허용 목록", "allowlist", "deny list", "allow/ask/deny"],
+      "aliases": ["허용 목록", "deny list", "allow/ask/deny"],
       "pronunciation": { "ko": "퍼미션 룰", "read_as": "word", "ipa": "pɚˈmɪʃən ɹul" },
       "stage": "build",
       "also_stages": ["secure"],
@@ -13820,7 +13820,7 @@
       "prerequisites": ["permission-mode"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 11/20 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-06" }],
       "created_at": "2026-12-06",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "settings-precedence",
@@ -14831,7 +14831,7 @@
       "id": "scim",
       "term_en": "SCIM",
       "term_ko": "사용자 자동 동기화",
-      "aliases": ["심", "System for Cross-domain Identity Management", "계정 자동 프로비저닝"],
+      "aliases": ["System for Cross-domain Identity Management", "계정 자동 프로비저닝"],
       "expansion": "System for Cross-domain Identity Management",
       "expansion_ko": "도메인 간 신원 관리 시스템",
       "pronunciation": { "ko": "심", "read_as": "word", "ipa": "skɪm" },
@@ -14853,7 +14853,7 @@
       "prerequisites": ["sso"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 11/27 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-06" }],
       "created_at": "2026-12-06",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "active-active",
@@ -16496,7 +16496,7 @@
       "id": "budget-cap",
       "term_en": "Budget Cap",
       "term_ko": "예산 상한",
-      "aliases": ["예산 차단", "비용 상한", "spending limit", "사용 한도"],
+      "aliases": ["예산 차단", "비용 상한", "spending limit"],
       "pronunciation": { "ko": "버짓 캡", "read_as": "word", "ipa": "ˈbʌdʒɪt kæp" },
       "stage": "operate",
       "also_stages": ["design"],
@@ -16516,7 +16516,7 @@
       "prerequisites": ["cloud-billing"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 11/27 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-06" }],
       "created_at": "2026-12-06",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "aaa",
@@ -17323,7 +17323,7 @@
       "id": "bicep",
       "term_en": "Bicep",
       "term_ko": "바이셉",
-      "aliases": ["Bicep", "bicep build", "바이셉 컴파일", "ARM 템플릿"],
+      "aliases": ["bicep build", "바이셉 컴파일", "ARM 템플릿"],
       "pronunciation": { "ko": "바이셉", "read_as": "word", "ipa": "ˈbaɪsɛp" },
       "stage": "deploy",
       "also_stages": ["build"],
@@ -17343,7 +17343,7 @@
       "prerequisites": ["iac"],
       "sources": [{ "type": "lecture", "label": "매치업 X+AI 강의 11/27 녹취 — 용어 목록만 참고, 설명은 새로 씀", "date": "2026-12-06" }],
       "created_at": "2026-12-06",
-      "updated_at": "2026-12-06"
+      "updated_at": "2026-12-09"
     },
     {
       "id": "vue",
@@ -22690,6 +22690,27 @@
       "a": "palantir-foundry",
       "b": "microsoft-foundry",
       "difference": "Palantir Foundry는 회사 데이터를 연결해 온톨로지 위에 업무 앱을 만드는 데이터 플랫폼이고, Microsoft Foundry는 AI 모델을 배포하고 평가하는 AI 개발 플랫폼입니다.",
+      "check": { "decided_by": "claude", "judged_by": "claude 자체 검토 (별도 프롬프트 검사 전)", "judged_at": "2026-12-09" }
+    },
+    {
+      "id": "acceptance-test-vs-uat",
+      "a": "acceptance-test",
+      "b": "uat",
+      "difference": "인수 테스트는 만든 것을 받아도 되는지 수용 기준으로 확인하는 시험 전체이고, UAT는 그중 실제 사용자나 고객사가 직접 써 보며 확인하는 시험입니다.",
+      "check": { "decided_by": "claude", "judged_by": "claude 자체 검토 (별도 프롬프트 검사 전)", "judged_at": "2026-12-09" }
+    },
+    {
+      "id": "availability-vs-uptime",
+      "a": "availability",
+      "b": "uptime",
+      "difference": "가동률은 시스템이 정상으로 돌아간 시간의 비율이고, 가용성은 사용자가 실제로 쓸 수 있었던 비율입니다. 시스템이 돌아가도 너무 느리거나 연결이 막히면 가용성은 떨어집니다.",
+      "check": { "decided_by": "claude", "judged_by": "claude 자체 검토 (별도 프롬프트 검사 전)", "judged_at": "2026-12-09" }
+    },
+    {
+      "id": "siem-vs-scim",
+      "a": "siem",
+      "b": "scim",
+      "difference": "SIEM은 보안 로그를 모아 수상한 흐름을 찾는 시스템이고, SCIM은 계정 목록을 여러 앱에 자동으로 맞추는 표준입니다. 둘 다 '심'으로 읽어 말로만 들으면 섞입니다.",
       "check": { "decided_by": "claude", "judged_by": "claude 자체 검토 (별도 프롬프트 검사 전)", "judged_at": "2026-12-09" }
     }
   ],
