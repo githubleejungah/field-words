@@ -236,7 +236,7 @@ def check_rechecks(data):
 # ---------- 11. 콘텐츠 품질 ----------
 def check_quality(data):
     """공개된 카드는 막지 않고 알린다. 새 카드는 promote.py가 오류에서 막는다."""
-    by = content_lint.summary(content_lint.lint_terms(data["terms"]))
+    by = content_lint.summary(content_lint.lint_terms(data["terms"], data["terms"]))
     if not by:
         add("콘텐츠 품질", "통과", f"카드 {len(data['terms'])}개 모두 가이드 기준 통과")
         return

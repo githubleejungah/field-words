@@ -6,6 +6,7 @@
   - [ADR-0003](adr/0003-음성은-브라우저-내장-음성.md) 음성은 브라우저 내장 음성
   - [ADR-0004](adr/0004-운영-자동화는-점검과-제안까지.md) 운영 자동화는 점검과 제안까지
   - [ADR-0006](adr/0006-게임은-별도-저장소-배포-때-합침.md) 게임은 별도 저장소를 정본으로 두고 배포할 때 `/game/`으로 합친다 (요구 [requirements-game.md](requirements-game.md))
+  - [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md) 학습 경로는 glossary.json 안 `paths[]`, 진행은 브라우저에서 계산 (2026-12-09 사용자 승인)
 - 데이터의 주인과 정본은 [data-model.md](data-model.md), 기능별 순서는 [flows.md](flows.md)에 있다.
 
 ## 1. 한 줄 요약
@@ -74,7 +75,7 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | `pipeline/seedlib.py` | 용어 묶음을 glossary.json에 기존 모양 그대로 덧붙인다. 이미 있는 id는 덮어쓰지 않고 멈춘다 | 묶음(TERMS, PAIRS) → glossary.json |
 | `pipeline/seeds/*.py` | 이미 넣은 용어 묶음의 기록. `batch_*`는 추가, `update_*`는 수정 | — |
 | `pipeline/promote.py` | 승인한 후보 묶음(용어 `TERMS` · 혼동 쌍 `PAIRS` · AI 답 검수 `AI_CHECKS`)을 넣고 검사한다. 넣기 전에 새 카드에 품질 검사(`content_lint.py`)를 돌려 오류가 있으면 멈춘다. AI 답 검수는 넣을 때 `recheck_at`을 계산한다. 오류면 원래대로 되돌린다. 성공하면 후보 파일을 `seeds/`로 옮긴다. 커밋은 하지 않는다 | candidates/*.py → glossary.json |
-| `pipeline/content_lint.py` | 콘텐츠 품질 검사(lint). 카드가 작성 가이드 10절 규칙(금지어 · 예문 상황 · 용어 포함 · 합니다체 · 면접 답 길이 · 빈 칸 · 연결 · 약어 풀이)을 지키는지 본다 (ADR-0010) | 카드 → 규칙별 오류 · 경고 |
+| `pipeline/content_lint.py` | 콘텐츠 품질 검사(lint). 카드가 작성 가이드 10절 규칙(금지어 · 예문 상황 · 용어 포함 · 합니다체 · 면접 답 길이 · 빈 칸 · 연결 · 약어 풀이 · 이름 겹침 · 공식 출처)을 지키는지 본다 (ADR-0010). 이름 겹침(Q9, 2026-12-09)은 다른 카드 목록과 견준다. 공식 출처(Q10, 2026-12-10)는 태그 palantir 카드에 공식 문서 링크가 있는지 본다 | 카드 → 규칙별 오류 · 경고 |
 | `pipeline/preview.py` | 후보 묶음을 사람이 읽기 쉬운 `.md`로 만든다 | candidates/*.py → `*_미리보기.md` |
 | `pipeline/check_all.py` | 종합 점검 11가지(데이터, 규칙 시험, 비밀 값, 개인정보, 금지 파일, 캐시 버전, 외부 파일, 의존성, 내용 보강, **다시 확인할 AI 답 검수 문제**, 콘텐츠 품질) | 저장소 → `reports/점검_날짜.md` |
 | `pipeline/recheck.py` | AI 답 검수 문제 "다시 확인함"(`--ok`: 확인일 = 오늘, 다시 확인할 날 다시 계산) · "내리기"(`--retire`: `retired_at` = 오늘). 커밋하지 않는다 | 문제 id → glossary.json |
@@ -124,8 +125,29 @@ GitHub에서 이 그림이 바로 보인다. Mermaid(글로 그림을 그리는 
 | `#/study` | `renderStudy` → `renderWrap` → `renderStudyDone` | 오늘의 학습 → 오늘의 마무리 → 마침. 하루 1개 AI 답 검수 문제가 3장째 다음에 끼어든다 |
 | `#/check/<id>` | `renderCheck` | AI 답 검수 한 문제 (용어 카드의 "AI가 자주 틀리는 것" 링크로 연다) |
 | `#/progress` | `renderProgress` | 📈 내 기록 (잔디, 성장 그래프, 백업) |
+| `#/path` | `renderPath` | 학습 경로 (마디 막대, 켜기와 끄기, 마디 고르기. 2026-12-10) |
 | `#/feedback/<id?>` | `renderFeedback` | 의견 보내기 |
 | `#/about` | `renderAbout` | 정보 · 강조 표시 고르기 · 음성 정보 |
+
+### 3-5. 학습 경로 (2026-12-09 사용자 승인, 2026-12-10 코드)
+
+요구는 [requirements.md](requirements.md) "요구: FDE 입문 경로". 새 파일이나 외부 라이브러리는 없고, 아래 자리에 기능을 더한다.
+
+| 구성요소 | 더할 역할 | 요구 |
+|---|---|---|
+| `site/data/glossary.json` | `paths[]` 1개 경로(FDE 입문), 마디 4개 | AC-201, AC-202 |
+| `schema/glossary.schema.json` | `paths[]` 모양 규칙, 마디당 `terms` 최대 20개. 스키마 1.3 | AC-202 |
+| `pipeline/validate.py` | 경로가 없는 용어를 가리키면 오류, 대체된 용어면 경고 | AC-203 |
+| `pipeline/promote.py`, `preview.py`, `seedlib.py` | 후보 파일의 `PATHS`를 미리보기로 보여 주고, 승인 뒤 넣는다(`seedlib.add_paths`). 경로는 파일 맨 끝(`ai_checks` 뒤)에 두고, `aicheck.py`와 `seedlib.add`는 그 꼬리를 지킨다 | AC-219 |
+| `pipeline/content_lint.py` | 태그 `palantir` 카드에 공식 출처 링크 1개 이상 (규칙 Q10) | AC-220 |
+| `site/js/review.js` | 경로 상태 읽기와 쓰기(`getPath`, `setPath`), 마디별 진행 계산(`pathProgress`), 새 카드 순서 만들기(`pathOrder`). `plan`은 새 카드 순서만 받아 쓰고 복습 규칙은 그대로다 | AC-206~AC-215, AC-218 |
+| `site/js/app.js` | 새 화면 `#/path`(`renderPath`): 마디 막대 4개, 본 비율과 장기 기억 비율, 켜기와 끄기, 마디 고르기. 목록 화면에 경로 입구 1줄(`pathLink`). 오늘의 학습은 `studyTerms()`(경로 순서)를 `Review.plan`에 넘긴다. 용어 카드에 "더 알아보기"(`learn_more`) 칸 | AC-206, AC-208, AC-213 |
+| `site/i18n/ko.json` | 경로 화면 문구(`path.*`) | |
+| `tests/review.test.js` | 경로 규칙 시험(가짜 저장소, 가짜 날짜) | AC-209~AC-212, AC-214 |
+
+- 경로 상태는 `fw:v1:path` 한 값뿐이다. 외부로 보내는 요청은 없다(AC-216). 백업 파일에는 `fw:` 묶음으로 자동으로 들어간다(AC-217).
+- 화면(`app.js`)은 경로 상태를 직접 쓰지 않고 `Review.setPath`를 부른다(4-3절 경계 그대로).
+- 주소 표에 `#/path` | `renderPath` | 학습 경로 화면이 더해진다.
 
 ### 3-4. 브라우저 기능 (외부 라이브러리 없음)
 

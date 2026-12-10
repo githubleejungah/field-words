@@ -4,6 +4,7 @@
 - 고친 날: 2026-11-16 — 예문 상황에 `field`(현장에선) 추가, 스키마 1.1 ([ADR-0005](adr/0005-예문-상황에-현장에선-추가.md))
 - 고친 날: 2026-12-06 — `field` 예문은 개인 강의·실습 이름 없이 일반 현업 장면으로 쓴다 ([ADR-0008](adr/0008-현장에선은-일반-현업-장면.md)). 구조는 그대로
 - 고친 날: 2026-11-24 — AI 답 검수 문제 `ai_checks[]` 추가, 스키마 1.2 (요구: [requirements.md](requirements.md), 설계 결정 D-1~D-6 사용자 승인)
+- 고친 날: 2026-12-09, 학습 경로 `paths[]`와 경로 상태 `fw:v1:path`. **2026-12-09 사용자 승인, 2026-12-10 코드와 데이터(경로 1개, 마디 4개, 72장).** 스키마 1.3 (요구: [requirements.md](requirements.md) "요구: FDE 입문 경로", [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md))
 - 규칙 파일: `schema/glossary.schema.json` (JSON Schema: JSON의 모양을 검사하는 규칙 문서)
 - 실제 데이터: `site/data/glossary.json`
 - 검사 도구: `python pipeline/validate.py`
@@ -26,7 +27,7 @@ glossary.json
 │   ├── tags[] / related[]
 │   ├── sources[]    { type, label, url?, date }
 │   ├── visual?      { kind, format, file, alt }      ← 있을 때만
-│   ├── learn_more?  [{ title, url, kind }]           ← 있을 때만
+│   ├── learn_more?  [{ title, url, kind }]           ← 있을 때만. 카드의 "더 알아보기" 칸 (2026-12-10부터 화면에 보임)
 │   └── created_at / updated_at
 ├── confusable_pairs[]             ← 혼동 쌍 목록
 │   └── { id, a, b, difference, visual?, check }
@@ -44,6 +45,15 @@ glossary.json
     ├── recheck_at    다시 확인할 날 ← 파이프라인이 계산 (최신 정보 +6개월, 나머지 +1년)
     ├── terms[]       관련 용어 id 1개 이상
     ├── retired_at?   내린 날 (있으면 사이트가 목록 · 링크에서 뺀다)
+    └── created_at / updated_at
+└── paths[]?                       ← 학습 경로 (2026-12-09 승인, 스키마 1.3, 2026-12-10 넣음). 파일 맨 끝(ai_checks 뒤)
+    ├── id            "fde-intro"   ← 슬러그, 바꾸지 않는다 (브라우저 경로 상태가 이 id를 가리킴)
+    ├── title         "FDE 입문"
+    ├── summary       경로 한 줄 설명
+    ├── sections[]    마디 목록, 배울 순서대로 (FDE 입문은 4개: AC-201)
+    │   ├── id        "basics" | "data" | "palantir" | "field"   ← 경로 안에서 겹치지 않는 슬러그
+    │   ├── title     "기초 도구"
+    │   └── terms[]   용어 id, 배울 순서대로, 1~20개 (AC-202)
     └── created_at / updated_at
 ```
 
@@ -69,6 +79,9 @@ glossary.json
 | API 키 · 비밀 값 | `.env` (**Git 밖**) | 관리자 | 없음. 공개 사이트에 넣지 않는다. 지금 파이프라인 코드는 `.env`를 읽지 않는다 |
 | AI 답 검수 문제 | `site/data/glossary.json`의 `ai_checks[]` | 관리자. 사람 승인 뒤 `promote.py`가 넣고, `recheck.py`가 확인일 · 내린 날을 고친다 | 배포된 파일, `app.js`의 `state.checks`(메모리) |
 | 다시 확인할 날 `recheck_at` | 같은 곳 (계산값이지만 저장) | 파이프라인만 쓴다(`promote.py` · `recheck.py`). 사람이 손으로 쓰지 않는다 | 주간 점검 보고서의 "다시 확인할 문제" 목록 |
+| 학습 경로  | `site/data/glossary.json`의 `paths[]` | 관리자. 사람 승인 뒤 `promote.py`(`PATHS`)가 넣고, 고칠 때는 `pipeline/seeds/update_*.py` | 배포된 파일, `app.js`의 `state.paths`(메모리) |
+| 경로 후보  | `pipeline/candidates/날짜_fde-path.py` (**Git 밖**, ADR-0007) | Claude가 쓰고 사람이 승인 | `*_미리보기.md`(`preview.py`) |
+| 경로 진행 상태  | 각 브라우저 `fw:v1:path` | 수강생 본인. 코드에서는 `review.js`만 쓴다 | 기록 백업 파일(`fw:` 묶음에 자동 포함, AC-217). 마디별 본 카드 수는 저장하지 않고 `fw:v1:review:*`에서 매번 계산한다 |
 | AI 답 검수 학습 기록 | 각 브라우저 `fw:v1:aic:<문제 id>` | 수강생 본인. 코드에서는 `review.js`만 쓴다 | 기록 백업 파일(`fw:` 묶음에 자동 포함) |
 | 게임 코드 · 게임 데이터(문제 · 파이썬 연습 등) | 게임 저장소 `field-words-3d-lab`의 `main` (**이 저장소 밖**) | 게임 개발 세션(사람 승인 뒤 커밋). 필드워드 쪽에서는 고치지 않는다 | 배포 묶음의 `game/` 폴더(배포할 때마다 새로 받음, ADR-0006). 필드워드 저장소에는 사본을 커밋하지 않는다(AC-105) |
 | 게임 학습 기록 | 각 브라우저 `localStorage`의 `cm:v1:*` | 수강생 본인. 코드에서는 게임만 쓴다. 필드워드는 읽지도 쓰지도 않는다 | 없음. 필드워드 기록 백업(`fw:` 묶음)에는 들어가지 않는다. 합칠 때 옮기거나 지우지 않는다(AC-108) |
@@ -96,6 +109,10 @@ glossary.json
 | 13 | AI 답 검수 기록은 용어 기록과 **다른 이름** `fw:v1:aic:` (D-4) | 섞이면 "오늘 n / 10장"과 내 기록의 "본 용어" 숫자가 틀어진다. 상태 분류 · 상자 간격은 용어와 같은 규칙을 쓴다(D-3) |
 | 14 | 문제는 **지우지 않고** `retired_at`으로 내린다 (D-6) | 용어의 `replaced_by`와 같은 원칙. 지우면 수강생 기록이 갈 곳을 잃는다 |
 | 15 | 승인 상태 칸이 **없다** (문제도 같음) | 파일에는 승인된 문제만 들어간다. 후보는 `pipeline/candidates/`(Git 밖) |
+| 16 | 학습 경로는 **glossary.json 안** `paths[]`에 둔다 (DP-1) | 결정 12와 같은 이유. 연결 파일은 glossary.json 하나뿐이다(PQ3). 선택 칸이라 옛 사이트도 그대로 읽는다 |
+| 17 | 경로는 **용어 id만 가리킨다.** 정의나 예문을 다시 적지 않는다 (DP-2) | 결정 3과 같은 단일 진실 공급원 원칙. 카드 내용은 `terms[]`에만 있다. 같은 id를 한 경로의 두 마디에 넣지 않는다(진행을 두 번 세지 않게) |
+| 18 | 경로 진행은 **따로 세지 않고** 용어 복습 기록에서 계산한다 (DP-3) | "본 카드"는 `fw:v1:review:<id>` 기록이 있는 카드다. 내 기록의 "본 용어"와 같은 기준이다(PQ6). 저장하는 것은 켜짐과 고른 마디뿐이라 기록이 어긋날 일이 없다 |
+| 19 | 팔란티어 제품 카드는 태그 `palantir`로 표시한다 (DP-4) | 품질 검사(`content_lint.py`)가 이 태그가 있는 카드에 공식 출처 링크가 1개 이상인지 본다(AC-220). 개념 카드가 제품 카드보다 앞인지(AC-221)는 미리보기에서 사람이 본다 |
 | 11 | 용어는 **지우지 않는다.** `replaced_by`로 옮긴다 | 지우면 수강생 브라우저의 복습 기록이 갈 곳을 잃는다. 사이트는 대체된 용어를 목록에서 숨기고 옛 주소를 새 용어로 보낸다. **확인 필요**: 복습 기록을 새 용어로 옮기는 코드는 아직 없다(2026-11-16 main 기준. 지금 `replaced_by`를 쓴 용어도 없다) |
 
 ## 스키마가 못 잡는 것 → 검사 스크립트가 잡는다
@@ -116,6 +133,11 @@ JSON Schema는 **모양**만 검사합니다. "webhook이라는 id가 실제로 
 | AI 답 검수: `id` 중복 · `terms`가 없는 용어 · 공식 출처 url이나 `checked_at` 없음 · 숫자 유형에 `calc` 없음 | 오류 (후보는 미리보기 · 승인 대기열에 올리지 않는다: AC-10 · AC-11) |
 | AI 답 검수: `recheck_at`이 유형 규칙(최신 정보 +6개월, 나머지 +1년)과 다름 | 오류 |
 | AI 답 검수: `recheck_at`이 지남 | 정보 (주간 점검 보고서에 목록: AC-14) |
+| 경로: `id` 중복, 한 경로 안 마디 `id` 중복 | 오류 |
+| 경로: 마디 `terms`가 glossary.json에 없는 용어를 가리킴 | 오류 (배포를 막는다: AC-203) |
+| 경로: 같은 용어가 한 경로에 두 번 | 오류 (진행을 두 번 센다) |
+| 경로: 마디 `terms`가 대체된 용어(`replaced_by`)를 가리킴 | 경고 (사이트는 새 용어로 따라간다: AC-204. 경로 데이터를 고치라는 알림) |
+| 경로: 마디의 용어가 20개 넘음 | 오류 (스키마 `maxItems`: AC-202) |
 
 ## 브라우저 저장소(localStorage) 이름 규칙
 
@@ -134,6 +156,8 @@ fw:v1:settings             설정 { daily_goal(하루 목표, 기본 10), min_go
 fw:v1:notice_seen          첫 안내를 봤는지 ("1"). 이것만 app.js가 직접 쓴다
 
 예정 (코드에 아직 없음, 2026-11-16 main 기준)
+fw:v1:path                 경로 상태 (2026-12-09 승인) { on: false, path: "fde-intro", section: null | "<마디 id>", updated_at }
+                           on: 경로 켜짐 (처음엔 false: AC-214, AS-202) / section: 손으로 고른 마디, null이면 자동 (AS-204)
 fw:v1:pair:<혼동 쌍 id>     혼동 쌍 퀴즈 기록
 fw:v1:onboarding           첫 실행 설문 결과
 (프리셋, 언어)              settings에 넣을 예정
@@ -151,5 +175,6 @@ fw:v1:onboarding           첫 실행 설문 결과
 - 칸을 **추가**하면 `1.0 → 1.1`. 옛 사이트도 새 파일을 읽을 수 있다.
 - 열거형에 **값을 추가**하는 것도 같은 급(1.x 올림)으로 본다. 2026-11-16 예문 상황 `field` 추가로 `1.1`이 됐다.
 - 2026-11-24 `ai_checks[]` 목록 추가로 `1.2`가 됐다.
+- `paths[]` 목록을 더하면 `1.3`이 된다(2026-12-10 올림). `aicheck.set_version`은 버전을 내리지 않는다.
 - 칸의 뜻을 바꾸거나 **삭제**하면 `1.x → 2.0`. 사이트도 함께 고친다.
 - 예정된 추가: 후원 예문 표시(`examples[].sponsor`), 광고 탑재 시점에 1.1로 추가한다.

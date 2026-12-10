@@ -91,8 +91,41 @@ def check_references(data):
         if "visual" in p and not (SITE_DIR / p["visual"]["file"]).exists():
             warnings.append(f"[그림] '{p['visual']['file']}' 파일이 아직 없습니다.")
 
+    errors_p, warnings_p = check_paths(data, seen, retired)
+    errors += errors_p
+    warnings += warnings_p
+
     # AI 답 검수 문제: 관련 용어 · 공식 출처 · 계산식 · 다시 확인할 날 규칙 (AC-10 · 11 · 15 · 16)
     errors += aicheck.check_refs(data)
+    return errors, warnings
+
+
+def check_paths(data, term_ids, retired):
+    """학습 경로 검사 (2026-12-09, ADR-0011). (오류 목록, 경고 목록)을 돌려준다.
+
+    없는 용어를 가리키면 오류(AC-203: 배포를 막는다), 대체된 용어면 경고(AC-204: 사이트는 새 용어로 따라간다).
+    같은 용어가 한 경로에 두 번 있으면 오류(진행을 두 번 센다).
+    """
+    errors, warnings = [], []
+    path_ids = set()
+    for path in data.get("paths", []):
+        pid = path["id"]
+        if pid in path_ids:
+            errors.append(f"[경로] 경로 id '{pid}'가 두 번 이상 있습니다.")
+        path_ids.add(pid)
+        sec_ids, used = set(), {}
+        for sec in path["sections"]:
+            if sec["id"] in sec_ids:
+                errors.append(f"[경로] '{pid}'에 마디 id '{sec['id']}'가 두 번 이상 있습니다.")
+            sec_ids.add(sec["id"])
+            for tid in sec["terms"]:
+                if tid not in term_ids:
+                    errors.append(f"[경로] '{pid}/{sec['id']}'가 없는 용어 '{tid}'를 가리킵니다.")
+                elif tid in retired:
+                    warnings.append(f"[경로] '{pid}/{sec['id']}'가 대체된 용어 '{tid}'를 씁니다. 새 용어로 바꿔 주세요.")
+                if tid in used:
+                    errors.append(f"[경로] '{pid}'에 용어 '{tid}'가 두 번 있습니다 ({used[tid]}, {sec['id']}).")
+                used.setdefault(tid, sec["id"])
     return errors, warnings
 
 
@@ -118,7 +151,8 @@ def main():
         print(f"\n실패: 오류 {len(errors)}개, 경고 {len(warnings)}개")
         sys.exit(1)
     n_checks = len(data.get("ai_checks", []))
-    print(f"\n통과: 용어 {n_terms}개, 혼동 쌍 {n_pairs}개, AI 답 검수 {n_checks}개 (경고 {len(warnings)}개)")
+    n_paths = len(data.get("paths", []))
+    print(f"\n통과: 용어 {n_terms}개, 혼동 쌍 {n_pairs}개, AI 답 검수 {n_checks}개, 경로 {n_paths}개 (경고 {len(warnings)}개)")
 
 
 if __name__ == "__main__":

@@ -99,6 +99,8 @@ async function loadData() {
   state.terms = glossary.terms.filter((term) => !term.replaced_by);
   // AI 답 검수 문제 (2026-11-24). 내린 문제(retired_at)는 화면에 내지 않는다 (D-6)
   state.checks = (glossary.ai_checks ?? []).filter((c) => !c.retired_at);
+  // 학습 경로 (2026-12-10, ADR-0011). 옛 데이터에는 없으니 빈 목록
+  state.paths = glossary.paths ?? [];
   // 날짜별 일지가 생기기 전에 공부한 기록을 한 번만 되살린다 (2026-11-11 추가)
   Review.ensureLog([...state.allById.keys()]);
 }
@@ -225,9 +227,30 @@ function renderList() {
   update();
 }
 
+// 오늘의 학습에 넘길 용어 순서. 경로가 켜져 있으면 새 카드를 경로 순서로 꺼낸다 (flows 10-1, AC-209)
+function studyTerms() {
+  return Review.pathOrder(state.terms, state.paths, state.allById).terms;
+}
+
+// 목록 화면의 경로 입구 1줄 (flows 10-2). 경로 데이터가 없으면 그리지 않는다
+function pathLink() {
+  const path = state.paths[0];
+  if (!path) return "";
+  const st = Review.getPath();
+  const prog = Review.pathProgress(path, state.allById, st.path === path.id ? st.section : null);
+  const cur = prog.sections.find((x) => x.id === prog.current);
+  const sub = st.on && st.path === path.id
+    ? (cur ? t("path.link.on", { s: cur.title, n: cur.seen, m: cur.total }) : t("path.link.done"))
+    : t("path.link.off", { n: prog.total });
+  return h("a", { class: "progress-row", href: "#/path" },
+    h("span", { class: "progress-row-icon" }, icon("route")),
+    h("span", { class: "progress-row-text" }, h("b", {}, path.title), h("small", {}, sub)),
+    icon("chevron"));
+}
+
 // 목록 맨 위 "오늘의 학습": 진행 링 + 남은 양 + 시작 버튼 + 상태별 개수
 function todayPanel() {
-  const p = Review.plan(state.terms, { extra: state.extraGoal });
+  const p = Review.plan(studyTerms(), { extra: state.extraGoal });
   const { min_goal } = Review.getSettings();
   const c = Review.counts(state.terms);
   const left = p.queue.length;
@@ -256,7 +279,7 @@ function todayPanel() {
       h("span", { class: `status-item ${k}` }, h("i", { class: "mark", "aria-hidden": "true" }), t(`status.${k}`), h("b", {}, c[k]))),
     h("span", { class: "status-item longterm" }, icon("medal"), t("status.longTerm"), h("b", {}, c.longTerm))
   );
-  const stats = h("div", {}, statusRow, progressLink, gameLink);
+  const stats = h("div", {}, statusRow, pathLink(), progressLink, gameLink);
 
   return h("section", { class: "today" },
     h("div", { class: "today-main" },
@@ -326,7 +349,7 @@ const REQUEUE_GAPS = [3, 10];   // 같은 학습 안에서 다시 나오는 간�
 function renderStudy() {
   renderTopbar("card");
   if (!state.session) {
-    const p = Review.plan(state.terms, { extra: state.extraGoal });
+    const p = Review.plan(studyTerms(), { extra: state.extraGoal });
     // answers: 몇 번째 카드를 어떤 상태로 체크했는지. 이전 카드로 돌아갔을 때 다시 채점하지 않으려고 기억한다.
     // kinds:   몇 번째 카드가 "learn"(배우기 카드)인지 "check"(체크 카드)인지
     state.session = { queue: p.queue, i: 0, retries: {}, answers: {}, kinds: {} };
@@ -861,7 +884,7 @@ function moreExtra() {
 
 // 오늘 더 낼 수 있는 새·복습 카드 수 (5장 더 하기를 눌렀을 때 실제로 나올 장 수)
 function moreLeft() {
-  return Review.plan(state.terms, { extra: moreExtra() }).queue.length;
+  return Review.plan(studyTerms(), { extra: moreExtra() }).queue.length;
 }
 
 // 마침 화면의 두 번째 버튼
@@ -1277,6 +1300,7 @@ function buildCard(term, progressText) {
       h("div", { class: "badges" }, term.also_stages.map((s) => h("span", { class: "badge" }, t(`stage.${s}`))))
     ),
     sourceSection(term),
+    learnMoreSection(term),
     h("p", { class: "card-feedback" }, h("a", { href: `#/feedback/${term.id}` }, t("card.feedback")))
   );
 }
@@ -1402,6 +1426,15 @@ function sourceSection(term) {
   return section(null, t("card.sources"), h("div", { class: "links" }, shown.map((s) =>
     s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : h("span", {}, s.label)
   )));
+}
+
+// 더 알아보기: 공식 문서 같은 공개 링크 (learn_more, 2026-12-10 화면에 띄움). 새 창으로 연다.
+// 제휴 · 후원(affiliate · sponsor) 링크는 광고라서 띄우지 않는다. 광고를 실을 때 ADR을 새로 쓰고 표시 방법을 정한다.
+function learnMoreSection(term) {
+  const links = (term.learn_more ?? []).filter((x) => x.kind === "docs" || x.kind === "article");
+  if (!links.length) return null;
+  return section(null, t("card.learnmore"), h("div", { class: "links" }, links.map((x) =>
+    h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.title))));
 }
 
 // 다른 용어로 가는 링크. 아직 없는 용어는 점선 이름표로만 보여 준다.
@@ -1867,6 +1900,8 @@ const ICONS = {
   check: "M4 12.5l5 5L20 6.5",
   info: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 11v6 M12 7.5v.5",
   arrow: "M5 12h14 M13 6l6 6-6 6",
+  // 학습 경로: 점 세 개를 잇는 길 (2026-12-10)
+  route: "M6 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M18 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4z M6 8v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3",
 };
 const MODE_ICON = { look: "eye", walk: "walk", speak: "mic" };
 // 아이콘 + 글자 (아이콘은 꾸밈이라 화면 읽기 프로그램에는 글자만 읽힌다)
@@ -2130,6 +2165,52 @@ function gameCard() {
     h("span", { class: "progress-row-icon" }, icon("tower")),
     h("span", { class: "progress-row-text" }, h("b", {}, t("game.link")), h("small", {}, t("game.link.sub"))),
     h("span", { class: "game-go" }, t("game.go")));
+}
+
+/* ---------- 화면: 학습 경로 (#/path, 2026-12-10, flows 10-2, ADR-0011) ---------- */
+// 마디 막대(본 카드 / 마디 카드), 본 비율과 장기 기억 비율, 켜기와 끄기, 마디 고르기. 잠긴 마디는 없다 (AC-208).
+// 경로 상태는 Review.setPath로만 바꾼다 (화면은 저장소를 직접 쓰지 않는다).
+function renderPath() {
+  renderTopbar("card");
+  const path = state.paths[0];
+  if (!path) { app.replaceChildren(h("article", { class: "card" }, h("p", {}, t("path.none")))); return; }
+  const st = Review.getPath();
+  const on = st.on && st.path === path.id;
+  const prog = Review.pathProgress(path, state.allById, st.path === path.id ? st.section : null);
+
+  const toggle = h("button", { class: on ? "btn" : "btn primary", type: "button",
+    onclick: () => { Review.setPath({ on: !on, path: path.id }); state.session = null; renderPath(); } },
+    on ? t("path.off") : t("path.on"));
+  const start = on && !prog.done && h("a", { class: "btn primary", href: "#/study", onclick: () => { state.session = null; } },
+    h("span", {}, t("path.start")), icon("arrow"));
+
+  const rows = h("div", { class: "path-sections" }, prog.sections.map((sec, k) => {
+    const pct = sec.total ? Math.round((sec.seen / sec.total) * 100) : 0;
+    const isCur = sec.id === prog.current;
+    return h("button", {
+      class: `path-section${isCur ? " current" : ""}`, type: "button", "aria-pressed": String(isCur),
+      onclick: () => { Review.setPath({ path: path.id, section: sec.id }); state.session = null; renderPath(); },
+    },
+      h("span", { class: "path-name" }, `${k + 1}. ${sec.title}`, isCur && h("small", { class: "path-cur" }, t("path.current"))),
+      h("span", { class: "bar-track", role: "img", "aria-label": t("path.bar.aria", { n: sec.seen, m: sec.total }) },
+        h("span", { class: "bar-fill", style: `width:${pct}%` })),
+      h("span", { class: "stage-num" }, `${sec.seen}/${sec.total}${sec.longTerm ? ` · 🏅${sec.longTerm}` : ""}`));
+  }));
+
+  const nums = h("div", { class: "stat-tiles" },
+    h("div", { class: "stat-tile" }, h("span", { class: "stat-value" }, `${prog.seenPct}%`), h("span", { class: "stat-label" }, t("path.seen")),
+      h("span", { class: "stat-sub" }, t("path.of", { n: prog.seen, m: prog.total }))),
+    h("div", { class: "stat-tile" }, h("span", { class: "stat-value" }, `${prog.longPct}%`), h("span", { class: "stat-label" }, t("prog.longterm")),
+      h("span", { class: "stat-sub" }, t("path.of", { n: prog.longTerm, m: prog.total }))));
+
+  app.replaceChildren(h("article", { class: "card path" },
+    h("h1", { class: "title-icon" }, ...withIcon("route", path.title)),
+    h("p", { class: "muted" }, path.summary),
+    h("div", { class: "path-actions" }, toggle, start || ""),
+    h("p", { class: "muted small" }, on ? (prog.done ? t("path.done") : t("path.on.note")) : t("path.off.note")),
+    nums,
+    section(null, t("path.sections"), h("p", { class: "muted small" }, t("path.pick")), rows)
+  ));
 }
 
 function renderProgress() {
@@ -2433,6 +2514,7 @@ function route() {
     if (hash === "#/about") renderAbout();
     else if (hash === "#/study") renderStudy();
     else if (hash === "#/progress") renderProgress();
+    else if (hash === "#/path") renderPath();
     else if (hash.startsWith("#/check/")) renderCheck(decodeURIComponent(hash.slice("#/check/".length)));
     else if (hash.startsWith("#/feedback")) renderFeedback(decodeURIComponent(hash.slice("#/feedback/".length)));
     else { state.flow = null; renderList(); }

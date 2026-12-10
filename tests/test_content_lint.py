@@ -98,6 +98,37 @@ class ContentLintTest(unittest.TestCase):
         old = changed(analogy="", replaced_by="webhook-v2")
         self.assertEqual(content_lint.lint_terms([old]), [])
 
+    # ----- Q9 이름 겹침 (2026-12-09) -----
+    def q9(self, new, others):
+        return [r for r in content_lint.lint_terms([new], others) if r[1] == "Q9"]
+
+    def test_q9_alias_equal_to_other_card_name_is_error(self):
+        polling = {"id": "polling", "term_en": "Polling", "term_ko": "폴링", "aliases": []}
+        rows = self.q9(changed(aliases=["폴 링"]), [polling])   # 띄어쓰기는 무시
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][2], "오류")
+        self.assertIn("polling", rows[0][3])
+
+    def test_q9_ignores_case_and_alias_to_alias(self):
+        other = {"id": "callback", "term_en": "Callback", "term_ko": "콜백", "aliases": ["콜백 url"]}
+        self.assertEqual(len(self.q9(GOOD, [other])), 1)          # '콜백 URL' = '콜백 url'
+
+    def test_q9_no_overlap_passes(self):
+        other = {"id": "polling", "term_en": "Polling", "term_ko": "폴링", "aliases": ["주기적 확인"]}
+        self.assertEqual(self.q9(GOOD, [other]), [])
+
+    def test_q9_skips_itself_and_replaced_cards(self):
+        old = {"id": "web-hook", "term_en": "Webhook", "term_ko": "웹훅", "aliases": [], "replaced_by": "webhook"}
+        self.assertEqual(self.q9(GOOD, [GOOD, old]), [])
+
+    def test_q9_checks_cards_in_same_batch(self):
+        twin = changed(id="webhook-2", term_en="Web Hook 2", term_ko="웹훅 2", aliases=["콜백 URL"])
+        rows = [r for r in content_lint.lint_terms([GOOD, twin], []) if r[1] == "Q9"]
+        self.assertEqual({r[0] for r in rows}, {"webhook", "webhook-2"})
+
+    def test_q9_off_without_others(self):
+        self.assertNotIn("Q9", rules(GOOD))
+
 
 if __name__ == "__main__":
     unittest.main()
