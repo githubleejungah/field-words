@@ -15,7 +15,7 @@
 | 7 | 주간 자동 점검 (관리자) | 저장소 밖 예약 작업 + `check_all.py` |
 | 8 | AI 답 검수 (2026-11-24) | `review.js` `planCheck`·`recordCheck`, `app.js` `renderCheck`, `pipeline/promote.py`·`recheck.py` |
 | 9 | 게임 합쳐 배포하기 (2026-11-26) | `.github/workflows/pages.yml`, 게임 저장소 `tools/check_public.mjs`·`check_problems.mjs` |
-| 10 | 학습 경로 (2026-12-09 승인, 코드 아직 없음) | `review.js` `pathOrder`·`pathProgress`·`plan`, `app.js` `renderPath`, `pipeline/validate.py` |
+| 10 | 학습 경로 (2026-12-09 승인, 2026-12-10 코드) | `review.js` `pathOrder`·`pathProgress`·`plan`, `app.js` `renderPath`, `pipeline/validate.py` |
 
 ---
 
@@ -282,7 +282,7 @@ flowchart TD
 - 2026-12-05(AC-111~113): 게임 줄은 세이지색 강조 카드(탑 아이콘 · 이름 · 한 줄 설명 · [시작 ▶])로 보여 준다. 오늘 카드를 다 마친 화면에도 [코드 가려 보기 게임 하러 가기] 버튼 1개를 둔다. "내 기록" 화면 숫자 칸 바로 아래에도 같은 카드를 둔다(AC-114, Q9). 세 곳 모두 게임 기록(`cm:v1:*`)은 읽지 않는다.
 - 합친 주소가 휴대폰에서 확인되면 게임 저장소의 따로 된 Pages를 끈다(AC-109, 사람이 1번).
 
-## 10. 학습 경로 (2026-12-09 사용자 승인, 코드 아직 없음)
+## 10. 학습 경로 (2026-12-09 사용자 승인, 2026-12-10 코드)
 
 요구는 [requirements.md](requirements.md) "요구: FDE 입문 경로", 결정은 [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md)이다.
 

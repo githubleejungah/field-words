@@ -4,7 +4,7 @@
 - 고친 날: 2026-11-16 — 예문 상황에 `field`(현장에선) 추가, 스키마 1.1 ([ADR-0005](adr/0005-예문-상황에-현장에선-추가.md))
 - 고친 날: 2026-12-06 — `field` 예문은 개인 강의·실습 이름 없이 일반 현업 장면으로 쓴다 ([ADR-0008](adr/0008-현장에선은-일반-현업-장면.md)). 구조는 그대로
 - 고친 날: 2026-11-24 — AI 답 검수 문제 `ai_checks[]` 추가, 스키마 1.2 (요구: [requirements.md](requirements.md), 설계 결정 D-1~D-6 사용자 승인)
-- 고친 날: 2026-12-09, 학습 경로 `paths[]`와 경로 상태 `fw:v1:path`. **2026-12-09 사용자 승인, 코드 아직 없음.** 스키마 1.3 예정 (요구: [requirements.md](requirements.md) "요구: FDE 입문 경로", [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md))
+- 고친 날: 2026-12-09, 학습 경로 `paths[]`와 경로 상태 `fw:v1:path`. **2026-12-09 사용자 승인, 2026-12-10 코드와 데이터(경로 1개, 마디 4개, 72장).** 스키마 1.3 (요구: [requirements.md](requirements.md) "요구: FDE 입문 경로", [ADR-0011](adr/0011-학습-경로는-glossary-안-paths.md))
 - 규칙 파일: `schema/glossary.schema.json` (JSON Schema: JSON의 모양을 검사하는 규칙 문서)
 - 실제 데이터: `site/data/glossary.json`
 - 검사 도구: `python pipeline/validate.py`
@@ -27,7 +27,7 @@ glossary.json
 │   ├── tags[] / related[]
 │   ├── sources[]    { type, label, url?, date }
 │   ├── visual?      { kind, format, file, alt }      ← 있을 때만
-│   ├── learn_more?  [{ title, url, kind }]           ← 있을 때만
+│   ├── learn_more?  [{ title, url, kind }]           ← 있을 때만. 카드의 "더 알아보기" 칸 (2026-12-10부터 화면에 보임)
 │   └── created_at / updated_at
 ├── confusable_pairs[]             ← 혼동 쌍 목록
 │   └── { id, a, b, difference, visual?, check }
@@ -46,7 +46,7 @@ glossary.json
     ├── terms[]       관련 용어 id 1개 이상
     ├── retired_at?   내린 날 (있으면 사이트가 목록 · 링크에서 뺀다)
     └── created_at / updated_at
-└── paths[]?                       ← 학습 경로 (2026-12-09 승인, 스키마 1.3 예정, 코드 아직 없음)
+└── paths[]?                       ← 학습 경로 (2026-12-09 승인, 스키마 1.3, 2026-12-10 넣음). 파일 맨 끝(ai_checks 뒤)
     ├── id            "fde-intro"   ← 슬러그, 바꾸지 않는다 (브라우저 경로 상태가 이 id를 가리킴)
     ├── title         "FDE 입문"
     ├── summary       경로 한 줄 설명
@@ -175,6 +175,6 @@ fw:v1:onboarding           첫 실행 설문 결과
 - 칸을 **추가**하면 `1.0 → 1.1`. 옛 사이트도 새 파일을 읽을 수 있다.
 - 열거형에 **값을 추가**하는 것도 같은 급(1.x 올림)으로 본다. 2026-11-16 예문 상황 `field` 추가로 `1.1`이 됐다.
 - 2026-11-24 `ai_checks[]` 목록 추가로 `1.2`가 됐다.
-- `paths[]` 목록을 더하면 `1.3`이 된다(2026-12-09 승인, 아직 안 올림).
+- `paths[]` 목록을 더하면 `1.3`이 된다(2026-12-10 올림). `aicheck.set_version`은 버전을 내리지 않는다.
 - 칸의 뜻을 바꾸거나 **삭제**하면 `1.x → 2.0`. 사이트도 함께 고친다.
 - 예정된 추가: 후원 예문 표시(`examples[].sponsor`), 광고 탑재 시점에 1.1로 추가한다.

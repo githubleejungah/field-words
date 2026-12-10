@@ -44,14 +44,25 @@ def load_checks(path):
     return getattr(module, "AI_CHECKS", [])
 
 
-def add_all(terms, pairs, checks):
-    """용어 · 혼동 쌍을 넣고, AI 답 검수 문제를 넣는다 (seedlib.PATH 기준)."""
+def load_paths(path):
+    """후보 파일의 학습 경로 목록 (PATHS, 2026-12-10). 없으면 빈 목록."""
+    spec = importlib.util.spec_from_file_location("candidate_batch_paths", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return getattr(module, "PATHS", [])
+
+
+def add_all(terms, pairs, checks, paths=()):
+    """용어 · 혼동 쌍을 넣고, AI 답 검수 문제를 넣고, 경로를 넣는다 (seedlib.PATH 기준).
+    경로는 카드가 들어간 뒤에 넣는다. 없는 카드를 가리키면 check()의 validate가 되돌린다 (AC-203)."""
     if terms or pairs:
         seedlib.add(terms, pairs)
     if checks:
         raw = seedlib.PATH.read_text(encoding="utf-8")
         seedlib.PATH.write_text(aicheck.add_checks(raw, checks, seedlib.TODAY), encoding="utf-8", newline="\n")
         print(f"추가: AI 답 검수 {len(checks)}개")
+    if paths:
+        seedlib.add_paths(paths)
 
 
 def check(data_path):
@@ -91,8 +102,9 @@ def main():
     batch = Path(args[0]).resolve()
     terms, pairs = load_batch(batch)
     checks = load_checks(batch)
-    print(f"후보: 용어 {len(terms)}개, 혼동 쌍 {len(pairs)}개, AI 답 검수 {len(checks)}개 ({batch.name})")
-    if not lint_ok(terms):
+    paths = load_paths(batch)
+    print(f"후보: 용어 {len(terms)}개, 혼동 쌍 {len(pairs)}개, AI 답 검수 {len(checks)}개, 경로 {len(paths)}개 ({batch.name})")
+    if terms and not lint_ok(terms):
         sys.exit("품질 검사 오류가 있어 넣지 않았습니다. 후보 파일을 고친 뒤 다시 실행하세요. (기준: docs/콘텐츠_작성_가이드.md 10절)")
 
     if dry:
@@ -100,7 +112,7 @@ def main():
             copy = Path(tmp) / "glossary.json"
             shutil.copy(seedlib.PATH, copy)
             seedlib.PATH = copy
-            add_all(terms, pairs, checks)
+            add_all(terms, pairs, checks, paths)
             errors, warnings, data = check(copy)
         for w in warnings:
             print(f"⚠️  {w}")
@@ -110,7 +122,7 @@ def main():
         sys.exit(1 if errors else 0)
 
     original = seedlib.PATH.read_text(encoding="utf-8")
-    add_all(terms, pairs, checks)
+    add_all(terms, pairs, checks, paths)
     errors, warnings, data = check(seedlib.PATH)
     if errors:
         seedlib.PATH.write_text(original, encoding="utf-8", newline="\n")

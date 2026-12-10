@@ -14,6 +14,7 @@
   Q7 연결       related 2개 이상, tags 1개 이상                                                                  오류
   Q8 약어 풀이   expansion이 있으면 expansion_ko도 있다 (1절 expansion_ko: 약어면 필수)                          오류
   Q9 이름 겹침   영어 이름 · 한국어 이름 · 다른 이름이 다른 카드의 이름과 같다(띄어쓰기 · 대소문자 무시) (1절 aliases)  오류
+  Q10 공식 출처  태그 palantir(팔란티어 제품) 카드에 공식 문서 링크(learn_more kind=docs)가 1개 이상 (AC-220)     오류
   W1 현장에선   field 예문이 있다 (3절: 선택이라 경고만)                                                          경고
   W2 예문 용어   예문마다 용어 이름이 들어 있다. 리뷰 댓글은 '이 값' 처럼 줄여 말하기도 해서 경고만                  경고
 
@@ -39,9 +40,9 @@ SCENES = {"meeting", "interview", "review"}
 
 # 규칙 → 등급. 오류는 promote를 막는다.
 LEVEL = {"Q1": "오류", "Q2": "오류", "Q3": "오류", "Q4": "오류", "Q5": "오류",
-         "Q6": "오류", "Q7": "오류", "Q8": "오류", "Q9": "오류", "W1": "경고", "W2": "경고"}
+         "Q6": "오류", "Q7": "오류", "Q8": "오류", "Q9": "오류", "Q10": "오류", "W1": "경고", "W2": "경고"}
 NAME = {"Q1": "금지어", "Q2": "예문 상황", "Q3": "용어 포함", "Q4": "합니다체", "Q5": "면접 답 길이",
-        "Q6": "빈 칸", "Q7": "연결", "Q8": "약어 풀이", "Q9": "이름 겹침", "W1": "현장에선", "W2": "예문 용어"}
+        "Q6": "빈 칸", "Q7": "연결", "Q8": "약어 풀이", "Q9": "이름 겹침", "Q10": "공식 출처", "W1": "현장에선", "W2": "예문 용어"}
 
 
 def _norm(s):
@@ -112,6 +113,10 @@ def lint_term(t):
 
     if t.get("expansion") and not t.get("expansion_ko"):
         out.append(("Q8", "expansion은 있는데 expansion_ko가 없음"))
+
+    # Q10: 팔란티어 제품 카드는 공식 문서 링크가 있어야 승인 대기열에 오른다 (경로 요구 AC-220, 2026-12-10)
+    if "palantir" in t.get("tags", []) and not any(x.get("kind") == "docs" for x in t.get("learn_more", [])):
+        out.append(("Q10", "태그 palantir인데 공식 문서 링크(learn_more kind=docs)가 없음"))
 
     if "field" not in ctx:
         out.append(("W1", "현장에선(field) 예문 없음"))

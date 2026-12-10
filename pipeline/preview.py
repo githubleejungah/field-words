@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from promote import load_batch, load_checks  # noqa: E402
+from promote import load_batch, load_checks, load_paths  # noqa: E402
 import aicheck  # noqa: E402
 import json  # noqa: E402
 
@@ -65,8 +65,34 @@ def main():
         data = json.loads((Path(__file__).resolve().parent.parent / "site" / "data" / "glossary.json").read_text(encoding="utf-8"))
         term_ids = {t["id"] for t in data["terms"]} | {t["id"] for t in terms}
         text += "\n" + render_checks(checks, term_ids)
+    paths = load_paths(batch)
+    if paths:
+        data = json.loads((Path(__file__).resolve().parent.parent / "site" / "data" / "glossary.json").read_text(encoding="utf-8"))
+        by_id = {t["id"]: t for t in data["terms"]} | {t["id"]: t for t in terms}
+        text += "\n" + render_paths(paths, by_id)
     target.write_text(text, encoding="utf-8", newline="\n")
     print(f"미리보기: {target}")
+
+
+def render_paths(paths, by_id):
+    """학습 경로: 마디마다 순서, 카드 이름, 등급. 사람이 개념 카드가 제품 카드보다 앞인지(AC-221)와 마디당 20개 이하인지 본다."""
+    out = []
+    for p in paths:
+        n = sum(len(s["terms"]) for s in p["sections"])
+        out += [f"## 경로: {p['title']} (`{p['id']}`), 마디 {len(p['sections'])}개, 카드 {n}장", "", p["summary"], ""]
+        for k, sec in enumerate(p["sections"], 1):
+            over = " (20개 넘음)" if len(sec["terms"]) > 20 else ""
+            out += [f"### {k}. {sec['title']} (`{sec['id']}`), {len(sec['terms'])}장{over}", "",
+                    "| 순서 | id | 이름 | 등급 | 태그 palantir |", "|---|---|---|---|---|"]
+            for i, tid in enumerate(sec["terms"], 1):
+                t = by_id.get(tid)
+                if not t:
+                    out.append(f"| {i} | `{tid}` | **없는 카드** | | |")
+                    continue
+                pal = "예" if "palantir" in t.get("tags", []) else ""
+                out.append(f"| {i} | `{tid}` | {t['term_en']} / {t['term_ko']} | {LEVEL.get(t['level'], t['level'])} | {pal} |")
+            out.append("")
+    return "\n".join(out)
 
 
 def render_checks(checks, term_ids):

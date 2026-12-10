@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "updated_at": "2026-11-10",
   "terms": [
     {
@@ -21226,8 +21226,9 @@
       "related": ["data-modeling", "knowledge-graph", "semantic-layer", "digital-twin", "palantir-foundry"],
       "prerequisites": ["data-modeling"],
       "sources": [{ "type": "claude", "label": "FDE 입문 경로 후보 (Claude 초안, 사람 확인)", "date": "2026-12-09" }],
+      "learn_more": [{ "title": "Palantir 공식 문서: Ontology 개요", "url": "https://www.palantir.com/docs/foundry/ontology/overview/", "kind": "docs" }, { "title": "Palantir 공식 문서: Ontology 핵심 개념", "url": "https://www.palantir.com/docs/foundry/ontology/core-concepts/", "kind": "docs" }],
       "created_at": "2026-12-09",
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "palantir-foundry",
@@ -21252,8 +21253,9 @@
       "related": ["ontology", "pipeline-builder", "palantir-workshop", "palantir-aip", "microsoft-foundry", "fde"],
       "prerequisites": ["ontology"],
       "sources": [{ "type": "claude", "label": "FDE 입문 경로 후보 (Claude 초안, 사람 확인)", "date": "2026-12-09" }],
+      "learn_more": [{ "title": "Palantir 공식 문서: 시작하기", "url": "https://www.palantir.com/docs/foundry/getting-started/overview/", "kind": "docs" }],
       "created_at": "2026-12-09",
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "pipeline-builder",
@@ -21277,8 +21279,9 @@
       "related": ["palantir-foundry", "pipeline", "etl", "data-quality-check", "data-lineage"],
       "prerequisites": ["etl", "palantir-foundry"],
       "sources": [{ "type": "claude", "label": "FDE 입문 경로 후보 (Claude 초안, 사람 확인)", "date": "2026-12-09" }],
+      "learn_more": [{ "title": "Palantir 공식 문서: Pipeline Builder 개요", "url": "https://www.palantir.com/docs/foundry/pipeline-builder/overview/", "kind": "docs" }],
       "created_at": "2026-12-09",
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "palantir-workshop",
@@ -21302,8 +21305,9 @@
       "related": ["palantir-foundry", "ontology", "mockup", "user-story"],
       "prerequisites": ["ontology", "palantir-foundry"],
       "sources": [{ "type": "claude", "label": "FDE 입문 경로 후보 (Claude 초안, 사람 확인)", "date": "2026-12-09" }],
+      "learn_more": [{ "title": "Palantir 공식 문서: Workshop 개요", "url": "https://www.palantir.com/docs/foundry/workshop/overview/", "kind": "docs" }],
       "created_at": "2026-12-09",
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-10"
     },
     {
       "id": "palantir-aip",
@@ -21330,8 +21334,9 @@
       "related": ["ontology", "palantir-foundry", "llm", "ai-agent", "human-in-the-loop", "tool-calling"],
       "prerequisites": ["llm", "ontology"],
       "sources": [{ "type": "claude", "label": "FDE 입문 경로 후보 (Claude 초안, 사람 확인)", "date": "2026-12-09" }],
+      "learn_more": [{ "title": "Palantir 공식 문서: AIP 개요", "url": "https://www.palantir.com/docs/foundry/aip/overview/", "kind": "docs" }],
       "created_at": "2026-12-09",
-      "updated_at": "2026-12-09"
+      "updated_at": "2026-12-10"
     }
   ],
   "confusable_pairs": [
@@ -23140,6 +23145,25 @@
       "terms": ["edge-case", "unit-test"],
       "created_at": "2026-11-24",
       "updated_at": "2026-11-24"
+    }
+  ],
+  "paths": [
+    {
+      "id": "fde-intro",
+      "title": "FDE 입문",
+      "summary": "현장 배치 엔지니어(FDE)가 매일 쓰는 도구, 데이터, 팔란티어 제품, 현장 소통 용어를 배울 순서로 묶었습니다.",
+      "sections": [
+        { "id": "basics", "title": "기초 도구",
+          "terms": ["sql", "join", "group-by", "python", "pandas", "json", "api", "git", "branch", "commit", "pull-request", "binary", "ip-address", "subnet-mask", "cidr", "subnet", "vnet", "firewall", "dns", "authentication"] },
+        { "id": "data", "title": "데이터 엔지니어링과 데이터 모델링",
+          "terms": ["pipeline", "etl", "batch-processing", "incremental-load", "idempotency", "dag", "airflow", "rdb", "schema", "primary-key", "erd", "normalization", "data-modeling", "data-warehouse", "data-lake", "knowledge-graph", "graph-db", "data-quality-check", "health-check", "data-lineage"] },
+        { "id": "palantir", "title": "팔란티어 도구",
+          "terms": ["ontology", "digital-twin", "semantic-layer", "palantir-foundry", "pipeline-builder", "palantir-workshop", "palantir-aip", "llm", "tool-calling", "ai-agent", "rag", "human-in-the-loop"] },
+        { "id": "field", "title": "현장 소통",
+          "terms": ["fde", "stakeholder", "kickoff-meeting", "user-interview", "requirements-elicitation", "pain-point", "as-is-to-be", "requirements", "ears", "acceptance-criteria", "assumption-log", "scope-creep", "poc", "pilot", "mvp", "sme", "escalation", "adr", "trade-off", "deliverable"] }
+      ],
+      "created_at": "2026-12-09",
+      "updated_at": "2026-12-10"
     }
   ]
 }

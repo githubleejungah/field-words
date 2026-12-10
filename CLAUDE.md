@@ -6,7 +6,7 @@
 
 ## 먼저 읽을 문서
 0. `docs/requirements.md` 6절 "이어서 하기" — **진행 중인 새 기능(AI 답 검수)의 현재 단계와 다음 할 일. 작업을 이어받으면 이것부터 본다.**
-   - FDE 입문 경로(학습 경로, 2026-12-09 설계 승인, 코드 아직 없음)는 같은 문서 맨 아래 P6 "이어서 하기"를 본다.
+   - FDE 입문 경로(학습 경로, 2026-12-09 설계 승인, 2026-12-10 코드와 경로 데이터)는 같은 문서 맨 아래 P6 "이어서 하기"를 본다.
 1. `docs/Must_기능_목록.md` — **지금 만들 기능 한 장 요약. 가장 먼저 본다.**
 2. `fde-glossary/MVP_범위.md` — 범위, 데이터 모델, 일정의 배경. **맨 위 "범위 변경 v3" → "v2" → 본문 순서로 우선한다.**
 3. `docs/data-model.md` + `schema/glossary.schema.json` — 정본 표(데이터·정본·주인·사본)와 glossary.json 구조
@@ -45,7 +45,7 @@ python pipeline/content_lint.py [id ...]               # 콘텐츠 품질 검사
 node --test tests/review.test.js                        # 학습 기록 규칙 시험
 python pipeline/preview.py pipeline/candidates/<파일>.py           # 후보 미리보기 .md
 python pipeline/promote.py pipeline/candidates/<파일>.py --dry-run # 넣어 보기만 (원본 그대로)
-python pipeline/promote.py pipeline/candidates/<파일>.py           # 승인 후 실제 추가 (커밋은 사람이). TERMS · PAIRS · AI_CHECKS
+python pipeline/promote.py pipeline/candidates/<파일>.py           # 승인 후 실제 추가 (커밋은 사람이). TERMS · PAIRS · AI_CHECKS · PATHS
 python pipeline/recheck.py <문제 id> --ok | --retire               # AI 답 검수: 다시 확인함 / 내리기
 python -m unittest discover -s tests -p "test_*.py"               # 파이프라인 시험 (AI 답 검수)
 ```

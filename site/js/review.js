@@ -7,6 +7,7 @@
      fw:v1:review:<용어 id>  복습 기록
      fw:v1:today             오늘 기록
      fw:v1:settings          하루 목표 등 설정
+     fw:v1:path              학습 경로 상태 (2026-12-10, ADR-0011)
    ========================================================= */
 
 const Review = (() => {
@@ -392,6 +393,68 @@ const Review = (() => {
     return out;
   }
 
+  // ----- 학습 경로 (2026-12-10, 요구 "FDE 입문 경로", 설계 docs/flows.md 10절, ADR-0011) -----
+  // 저장하는 것은 켜짐 · 경로 id · 고른 마디뿐이다. 진행(본 카드, 장기 기억)은 복습 기록에서 매번 계산한다 (DP-3).
+  // 경로는 새 카드의 순서만 바꾼다. 복습 규칙과 하루 목표는 그대로다 (AC-210).
+  const PATH_OFF = { on: false, path: null, section: null };   // 처음엔 꺼짐 (AC-214, AS-202)
+  function getPath() { return { ...PATH_OFF, ...read("path", {}) }; }
+  // localStorage를 못 쓰면 store가 메모리에 둔다 (AC-218)
+  function setPath(patch) {
+    const next = { ...getPath(), ...patch, updated_at: today() };
+    write("path", next);
+    return next;
+  }
+
+  // 대체된 용어(replaced_by)는 새 용어로 따라가고, 모르는 id는 null (AC-204, AC-205)
+  // byId: id → 용어 (대체된 용어 포함). Map 또는 보통 객체.
+  function resolveId(id, byId) {
+    const look = (k) => (byId instanceof Map ? byId.get(k) : byId[k]);
+    let t = look(id);
+    for (let hop = 0; t?.replaced_by && hop < 5; hop++) t = look(t.replaced_by);
+    return t && !t.replaced_by ? t.id : null;
+  }
+
+  // 마디마다 진행: { sections:[{id,title,ids,total,seen,longTerm,fresh}], current, done, total, seen, longTerm, seenPct, longPct }
+  //   current: 손으로 고른 마디에 새 카드가 남았으면 그 마디, 아니면 새 카드가 남은 첫 마디 (AC-207, AS-204). 없으면 null.
+  //   한 경로 안에서 같은 용어(대체 뒤 같아진 것 포함)는 처음 나온 마디에서만 센다.
+  function pathProgress(path, byId, chosen = getPath().section) {
+    const used = new Set();
+    const sections = path.sections.map((sec) => {
+      const ids = [];
+      for (const raw of sec.terms) {
+        const id = resolveId(raw, byId);
+        if (id && !used.has(id)) { used.add(id); ids.push(id); }
+      }
+      const recs = ids.map((id) => get(id));
+      const seen = recs.filter(Boolean).length;
+      return { id: sec.id, title: sec.title, ids, total: ids.length, seen,
+               longTerm: recs.filter((r) => r?.long_term_at).length, fresh: ids.length - seen };
+    });
+    const pick = sections.find((x) => x.id === chosen && x.fresh > 0) ?? sections.find((x) => x.fresh > 0) ?? null;
+    const sum = (f) => sections.reduce((n, x) => n + x[f], 0);
+    const total = sum("total"), seen = sum("seen"), longTerm = sum("longTerm");
+    const pct = (n) => (total ? Math.round((n / total) * 100) : 0);
+    return { sections, current: pick?.id ?? null, done: !pick, total, seen, longTerm, seenPct: pct(seen), longPct: pct(longTerm) };
+  }
+
+  // 오늘의 학습에 넘길 용어 순서 (AC-209, AC-211, AC-212)
+  //   지금 마디의 안 본 카드 → 뒤 마디들 → 앞 마디들 → 나머지 용어(원래 순서). plan은 이 순서대로 새 카드를 꺼낸다.
+  //   돌려주는 값: { terms, active, current, done }. 경로가 꺼져 있거나 못 찾으면 terms를 그대로 돌려준다.
+  function pathOrder(terms, paths = [], byId = {}) {
+    const st = getPath();
+    const path = st.on ? paths.find((p) => p.id === st.path) : null;
+    if (!path) return { terms, active: false, current: null, done: false };
+    const prog = pathProgress(path, byId, st.section);
+    if (prog.done) return { terms, active: true, current: null, done: true };
+    const k = prog.sections.findIndex((x) => x.id === prog.current);
+    const rotated = [...prog.sections.slice(k), ...prog.sections.slice(0, k)];
+    const inTerms = new Map(terms.map((x) => [x.id, x]));
+    const first = [];
+    for (const sec of rotated) for (const id of sec.ids) if (!get(id) && inTerms.has(id)) first.push(inTerms.get(id));
+    const picked = new Set(first.map((x) => x.id));
+    return { terms: [...first, ...terms.filter((x) => !picked.has(x.id))], active: true, current: prog.current, done: false };
+  }
+
   // ----- 현황: 상태별 개수 -----
   function counts(terms) {
     const c = { known: 0, shaky: 0, confused: 0, misconception: 0, unknown: 0, longTerm: 0, unseen: 0 };
@@ -439,6 +502,7 @@ const Review = (() => {
     plan, counts, makeQuiz, today, addDays, useStore, useClock,
     getLog, ensureLog, stats, exportAll, importAll, planWrap, practice, markWrapped,
     getCheck, planCheck, shouldRecordCheck, recordCheck,
+    getPath, setPath, resolveId, pathProgress, pathOrder,
     INTERVALS, MAINTAIN_BOX,
   };
 })();
