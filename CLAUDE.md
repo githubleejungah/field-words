@@ -12,7 +12,7 @@
 3. `docs/data-model.md` + `schema/glossary.schema.json` — 정본 표(데이터·정본·주인·사본)와 glossary.json 구조
 3-1. `docs/architecture.md` — 구성도·구성요소 역할·호출 흐름. `docs/flows.md` — 기능별 순서도
 4. `docs/콘텐츠_작성_가이드.md` — 용어·예문·발음·단계·등급을 쓰는 기준 (LLM 프롬프트의 기준)
-5. `docs/adr/` — 구조 결정 (0001 정적 사이트, 0002 용어 그림과 색, 0003 음성은 브라우저 내장 음성, 0004 운영 자동화는 점검과 제안까지, 0005 예문 상황에 "현장에선" 추가, 0006 게임은 별도 저장소, 0007 용어 후보는 candidates 한 곳에, 0008 현장에선은 일반 현업 장면 — 예문에 개인 강의·실습 이름 금지, 0009 강의 출처는 화면에서 숨김, 0010 콘텐츠 품질은 본보기 카드와 자동 검사로, 0011 학습 경로는 glossary 안 paths[])
+5. `docs/adr/` — 구조 결정 (0001 정적 사이트, 0002 용어 그림과 색, 0003 음성은 브라우저 내장 음성, 0004 운영 자동화는 점검과 제안까지, 0005 예문 상황에 "현장에선" 추가, 0006 게임은 별도 저장소, 0007 용어 후보는 candidates 한 곳에, 0008 현장에선은 일반 현업 장면 — 예문에 개인 강의·실습 이름 금지, 0009 강의 출처는 화면에서 숨김, 0010 콘텐츠 품질은 본보기 카드와 자동 검사로, 0011 학습 경로는 glossary 안 paths[], 0012 작업은 브랜치와 PR로)
 5-2. `pipeline/candidates/00_후보_목록.md` — 앱에 넣을 용어 후보 한 장 목록(Git 밖). **용어 후보는 이 폴더 한 곳에만 모은다(ADR-0007).** GitHub `field-words-inbox`는 2026-11-27부터 쓰지 않는다.
 5-1. `docs/운영_자동화.md` — 매주 자동 점검·후보 작성 흐름. 사용자가 "주간 보고 보여 줘"라고 하면 `pipeline/reports/`의 최신 주간보고를 읽고 요약한다.
 6. `docs/learning/00_개념_지도.md` — 사용자가 배울 개념 7가지와 순서
@@ -50,7 +50,8 @@ python pipeline/recheck.py <문제 id> --ok | --retire               # AI 답 �
 python -m unittest discover -s tests -p "test_*.py"               # 파이프라인 시험 (AI 답 검수)
 ```
 - 검사 도구 설치: `python -m venv .venv` → `.venv/Scripts/pip install -r pipeline/requirements.txt`
-- `main`에 push하면 GitHub Actions가 검사 후 `site/`만 GitHub Pages에 배포한다(`.github/workflows/pages.yml`).
+- PR을 열면 GitHub Actions가 검사만 돈다. PR을 `main`에 합치면 검사 후 `site/`만 GitHub Pages에 배포한다(`.github/workflows/pages.yml`, ADR-0012).
+- `main`에는 바로 push하지 않는다. 보호 규칙이 막는다(비상시 관리자 우회만).
 
 ## 일정
 - **v0.1 공개: 2026-11-11(화)** — 카드·검색·시드 데이터·발음 듣기. 강의 1회차 전에 수강생에게 공유.
@@ -59,6 +60,14 @@ python -m unittest discover -s tests -p "test_*.py"               # 파이프라
 - 이후 강의마다 용어를 추가한다. 자동 수집 → 사람 승인 → 배포.
 - **수강생에게 공개·배포하는 작업을 할 때는 먼저 `docs/공개_체크리스트.md`를 열고, 사용자에게 "데이터 한계 안내문을 올렸는지" 확인한다.** (2026-11-10 사용자 요청: 서버가 없어 오답 데이터를 자동으로 못 모은다는 점을 수강생에게 꼭 알릴 것)
 - FDE 강의: 2026-11-13(금)부터 매주 금·토, 7회, 마지막 12-04(금).
+
+## 작업 흐름: 이슈 → 브랜치 → PR (2026-12-10, ADR-0012)
+- 할 일은 GitHub Issues에 적는다. 양식은 `.github/ISSUE_TEMPLATE/`에 있다.
+- 브랜치를 만들어 일한다. 이름은 `feat/` `fix/` `content/` `docs/` `chore/` 뒤에 짧은 영어. 카드만 더해도 `content/` 브랜치를 쓴다.
+- 커밋 승인을 받으면 Claude가 브랜치 push와 PR 열기까지 한다. PR 본문은 `.github/pull_request_template.md` 칸을 채운다(업무 흐름 단계, 검사, 리뷰 표, 닫는 이슈).
+- 합치기(merge)는 사용자가 GitHub에서 누른다. 합치기가 곧 배포다. Claude는 합치지 않는다. 합치기 전에 배포 영향이 있으면 공개 체크리스트를 확인한다.
+- 합친 뒤 로컬은 `git switch main` → `git pull`로 맞춘다. 브랜치는 GitHub이 자동으로 지운다.
+- 업무 흐름 전체 그림은 `docs/업무_흐름_도식.md`. 단계를 새로 갖추면 그 문서의 색과 표도 고친다.
 
 ## 커밋 전 코드 리뷰 (2026-12-10 사용자 요청)
 실무 팀의 PR 리뷰(Pull Request review: 합치기 전에 다른 사람이 바뀐 코드를 읽고 승인하는 단계)를 혼자 일할 때도 똑같이 거친다. 만든 사람이 자기 코드를 다시 보면 같은 착각을 반복하기 쉽다. 그래서 따로 리뷰를 돌린다.

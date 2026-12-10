@@ -33,12 +33,16 @@ flowchart TD
   E -- "검사 오류" --> F["원래대로 되돌림"] --> A
   E -- "성공" --> G["후보 파일을 pipeline/seeds/로 옮김"]
   G --> H["앱에서 확인 (로컬 서버)"]
-  H --> I["사람이 커밋 · main에 push"]
-  I --> J["Actions check<br/>validate · 규칙 시험 · 문법 검사"]
-  J -- "실패" --> K["배포 안 함"]
-  J -- "통과" --> L["Actions deploy<br/>site/ → GitHub Pages"]
+  H --> I["사람이 커밋 승인<br/>content/ 브랜치 push · PR"]
+  I --> J["Actions check (PR)<br/>validate · 규칙 시험 · 문법 검사"]
+  J -- "실패" --> K["합칠 수 없음<br/>고쳐서 다시 push"]
+  J -- "통과" --> M{"사람이 PR 합치기"}
+  M --> N["Actions check (main)"]
+  N -- "통과" --> L["Actions deploy<br/>site/ → GitHub Pages"]
+  N -- "실패" --> K2["배포 안 함"]
 ```
 
+- 2026-12-10부터 main에 바로 push하지 않는다. 브랜치와 PR로 하고 합치기는 사람이 누른다([ADR-0012](adr/0012-작업은-브랜치와-PR로.md)). 코드가 바뀌는 다른 작업도 같은 길을 탄다.
 - 공개 전에는 [공개_체크리스트.md](공개_체크리스트.md)를 확인한다. 특히 "데이터 한계 안내문"을 올렸는지 사람에게 묻는다.
 - 이미 공개한 용어를 고칠 때는 `pipeline/seeds/update_*.py`처럼 수정 스크립트를 쓴 기록이 있다. 직접 고칠 때의 절차는 문서에 없다(**확인 필요**).
 
