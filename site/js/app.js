@@ -1268,8 +1268,10 @@ function buildCard(term, progressText) {
       ),
       h("span", { class: "card-progress" }, progressText, progressText && " · ", t(`stage.${term.stage}`), " · ", t(`level.${term.level}`))
     ),
-    pronKo(term),
-    term.term_ko !== term.term_en && h("p", { class: "term-ko-big" }, term.term_ko),
+    // 현업 발음과 우리말 이름이 같으면(웹훅 = 웹훅) 두 번 쓰지 않고, 큰 이름 옆에 "현업 발음" 표시만 붙인다 (2026-12-11, 카드 211장)
+    pron.ipa && pron.ko === term.term_ko ? "" : pronKo(term),
+    term.term_ko !== term.term_en && h("p", { class: "term-ko-big" }, term.term_ko,
+      pron.ipa && pron.ko === term.term_ko && h("span", { class: "pron-same" }, t("card.pron.ko"))),
     (pron.note || pron.variants?.length > 0) && h("p", { class: "pron-tip" },
       pron.note && h("span", {}, pron.note),
       pron.variants?.length > 0 && h("span", {}, `${t("card.variants")}: ${pron.variants.join(", ")}`)
@@ -1559,7 +1561,11 @@ const speech = {
       .replace(/\s*(→|->)\s*/g, ", ")
       .replace(/\s*[·•]\s*/g, ", ")
       .replace(/[()[\]]/g, " ")
-      .replace(/['"‘’“”]/g, "")
+      // 영어 축약의 '는 남긴다: Won't → "Won't" (쫑긋 역반영 #13). 감싸는 작은따옴표와 큰따옴표만 지운다
+      .replace(/[‘’]/g, "'")
+      // 뒤쪽 보기((?<!…))는 iOS 16.3 이하 사파리가 몰라 app.js 전체가 멈추므로 쓰지 않는다. 앞뒤 글자를 직접 본다
+      .replace(/'/g, (m, i, s) => (/[A-Za-z]/.test(s[i - 1] || "") && /[A-Za-z]/.test(s[i + 1] || "") ? "'" : ""))
+      .replace(/["“”]/g, "")
       .replace(/\s*\/\s*/g, ", ")
       .replace(/\s{2,}/g, " ")
       .replace(/\s+([,.])/g, "$1")   // 쉼표·마침표 앞 빈칸 지우기
@@ -2181,8 +2187,12 @@ function renderPath() {
   const toggle = h("button", { class: on ? "btn" : "btn primary", type: "button",
     onclick: () => { Review.setPath({ on: !on, path: path.id }); state.session = null; renderPath(); } },
     on ? t("path.off") : t("path.on"));
-  const start = on && !prog.done && h("a", { class: "btn primary", href: "#/study", onclick: () => { state.session = null; } },
-    h("span", {}, t("path.start")), icon("arrow"));
+  // 오늘 목표를 채운 뒤에는 꺼낼 카드가 0장이라 곧바로 마무리로 넘어간다. 목록 화면처럼 "5장 더 하기"로 바꾼다 (AC-222, AC-223, PQ12)
+  const goalMet = on && !prog.done && Review.plan(studyTerms(), { extra: state.extraGoal }).queue.length === 0;
+  const more = goalMet ? moreLeft() : 0;
+  const start = on && !prog.done && (!goalMet || more > 0) && h("a", { class: "btn primary", href: "#/study",
+    onclick: () => { if (goalMet) state.extraGoal = moreExtra(); state.session = null; } },
+    h("span", {}, goalMet ? (more >= 5 ? t("today.more") : t("today.more.n", { n: more })) : t("path.start")), icon("arrow"));
 
   const rows = h("div", { class: "path-sections" }, prog.sections.map((sec, k) => {
     const pct = sec.total ? Math.round((sec.seen / sec.total) * 100) : 0;

@@ -83,6 +83,8 @@ body {
   font-family: var(--font);
   font-size: 17px;
   line-height: 1.75;
+  word-break: keep-all;        /* 한국어를 낱말 단위로 줄바꿈 (쫑긋 역반영 #15) */
+  overflow-wrap: break-word;   /* 아주 긴 영어·주소는 넘칠 때만 끊는다. anywhere는 flex 칸을 좁게 만들어 쓰지 않는다 */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -923,6 +925,7 @@ mark.hl {
 .pron.ipa { font-family: "Segoe UI", "Noto Sans", "Lucida Sans Unicode", system-ui, sans-serif; font-weight: 500; color: var(--muted); }
 .pron-ko { margin: 4px 0 0; font-size: 15px; color: var(--text); }
 .pron-ko span { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; }
+.term-ko-big .pron-same { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600; vertical-align: middle; }  /* 현업 발음 = 우리말 이름일 때 (2026-12-11) */
 /* 발음 기호는 단어 아래 줄에: 긴 용어(Hypothesis Validation 등)도 화면 밖으로 넘치지 않게 */
 .card h1 .pron.ipa { display: block; margin-top: 2px; font-size: 18px; white-space: normal; overflow-wrap: anywhere; letter-spacing: 0.01em; }
 
