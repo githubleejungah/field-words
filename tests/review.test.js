@@ -373,3 +373,17 @@ test("경로: 상태는 fw:v1:path 하나에만, 백업에 함께 담긴다 (AC-
   assert.deepEqual([...mem.keys()], ["fw:v1:path"]);
   assert.ok(Review.exportAll().data["fw:v1:path"]);
 });
+
+test("경로: 목표를 채우면 꺼낼 카드 0장, 5장 더 하면 고른 마디부터 (AC-222, PQ12)", () => {
+  fresh();
+  const many = Array.from({ length: 30 }, (_, i) => PT(`t${i}`));
+  const paths = [{ id: "p", title: "경로", sections: [{ id: "S", title: "마디", terms: ["t20", "t21", "t22"] }] }];
+  const by = Object.fromEntries(many.map((x) => [x.id, x]));
+  for (let i = 0; i < 10; i++) seeCard(`t${i}`);   // 오늘 목표 10장을 채움
+  Review.setPath({ on: true, path: "p", section: "S" });
+  const terms = Review.pathOrder(many, paths, by).terms;
+  assert.equal(Review.plan(terms).queue.length, 0);   // 이 상태로 시작하면 곧바로 마무리 (고치기 전 증상)
+  const more = Review.plan(terms, { extra: 5 });       // app.js가 목표를 채운 뒤 시작하면 extra를 5장 늘린다
+  assert.equal(more.queue.length, 5);
+  assert.deepEqual(more.queue.slice(0, 3), ["t20", "t21", "t22"]);
+});
