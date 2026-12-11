@@ -89,6 +89,15 @@ class ContentLintTest(unittest.TestCase):
         self.assertIn("Q8", rules(changed(expansion="Web Hook")))
         self.assertNotIn("Q8", rules(changed(expansion="Web Hook", expansion_ko="웹(Web) 갈고리(Hook) → 웹훅")))
 
+    def test_q11_app_experience_in_interview(self):
+        self.assertIn("Q11", rules(changed(interview_a="웹훅은 상대가 알려 주는 방식입니다. 학습 앱에서도 썼습니다.")))
+        self.assertIn("Q11", rules(changed(interview_q="필드워드에서 웹훅을 왜 썼나요?")))
+        ex = GOOD["examples"][:1] + [{"context": "interview", "sentence": "학습 앱에 웹훅을 붙였습니다."}] + GOOD["examples"][2:]
+        self.assertIn("Q11", rules(changed(examples=ex)))
+        # 현장에선(field) 예문은 이 앱을 실제 예로 들 수 있다
+        field = GOOD["examples"][:2] + [{"context": "field", "sentence": "필드워드도 웹훅 대신 폴링을 씁니다."}]
+        self.assertNotIn("Q11", rules(changed(examples=field)))
+
     def test_w1_field_is_only_warning(self):
         t = changed(examples=GOOD["examples"][:2])
         self.assertEqual(rules(t), ["W1"])

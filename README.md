@@ -58,6 +58,7 @@ FDE(Forward Deployed Engineer: 고객 현장에서 문제를 정의하고 바로
 | [0010](docs/adr/0010-콘텐츠-품질은-본보기와-자동-검사로.md) | 콘텐츠 품질은 본보기 카드 5개와 자동 검사(content_lint)로 지킨다 |
 | [0011](docs/adr/0011-학습-경로는-glossary-안-paths.md) | 학습 경로는 glossary.json 안 `paths[]`, 진행은 브라우저가 계산 |
 | [0012](docs/adr/0012-작업은-브랜치와-PR로.md) | 작업은 브랜치와 PR로 하고, 합치기(=배포)는 사람이 한다 |
+| [0013](docs/adr/0013-면접-답변은-일반-답으로.md) | 공개 카드의 면접 답변은 일반 답으로, 이 앱 개발 경험은 private에 |
 
 ## 폴더
 
